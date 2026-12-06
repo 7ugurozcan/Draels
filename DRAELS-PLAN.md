@@ -32,3 +32,7 @@ Do not announce readiness until tests and preview are verified. Record actual co
 - Validate persisted watchlist array and restore dialog opener focus. Commit 49f44b853b304d3fbd649b1194534ec14542f285.
 - GitHub exact source read-back and literal ID selector existence checks: PASS. Browser execution not performed.
 - Vercel project name search for draels returned zero projects in current scope; no deployment created. Check team scope/repo linkage next. Official logo still pending.
+
+## 2026-12-06 — design and chart refinement
+- Existing source tree and head 2cec6e8 reviewed. Consolidated accent/surface tokens, squared team badges, per-match illustrative momentum series and endpoint markers. Browser tests pending.
+- Prior Vercel deployment dpl_86mB5ij8h3yUyteoApsicCbPQMUA reported READY; provider classified first deployment as production despite intended preview. No custom domain connected. User confirmed viewing the demo. Future deployments must explicitly target preview.
