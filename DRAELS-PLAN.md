@@ -22,3 +22,7 @@ Do not announce readiness until tests and preview are verified. Record actual co
 - Source tree and prior roadmap reviewed. Added fictional profile dialog and explicit Wallet demo label; commits 012323c02732d55bbfd1957ca2316d8409344eb1, 0264f9b810fe49c732c5b26a67304a622b9c23a3, 31cee1cd1e9586a12552802af264b24611900076.
 - Read-back static check: five profile DOM IDs match JavaScript selectors: PASS. No browser execution performed; keyboard focus and responsive layout still require runtime verification.
 - Official image not uploaded this run. Preview not deployed. Next: match detail, logo integration, browser tests and preview.
+
+## 2026-12-06 — match detail
+- Read-only demo match detail dialog, score and status, keyboard-visible button. Commits c273f780f364fc7e47861bb4590cf4dda80da0a5, fb91ca2dc3645612e63f5d91dd2cc9b54e875351, d3b64a6c90af7407a84f4f59452559725b69d8a7.
+- GitHub read-back selector check: PASS. Browser runtime not tested. Official logo and preview still pending. No production changes.
