@@ -36,3 +36,7 @@ Do not announce readiness until tests and preview are verified. Record actual co
 ## 2026-12-06 — design and chart refinement
 - Existing source tree and head 2cec6e8 reviewed. Consolidated accent/surface tokens, squared team badges, per-match illustrative momentum series and endpoint markers. Browser tests pending.
 - Prior Vercel deployment dpl_86mB5ij8h3yUyteoApsicCbPQMUA reported READY; provider classified first deployment as production despite intended preview. No custom domain connected. User confirmed viewing the demo. Future deployments must explicitly target preview.
+
+## 2026-12-07 — football integration safety baseline
+- Added api/status.js, commit 6b8c96157cc9899adc1b2f403def5a4aa5440f53. Fail-closed mock status; no secret access or upstream requests. Exact read-back and isolated handler GET 503 / POST 405 checks passed. Not a real provider connection test.
+- Durable atomic quota/cache, private preview access and provider reset verification remain prerequisites. Limits: 30 initial, 100/day, 10/minute. No sports plan previously present. Existing UI untouched. Preview deployment not yet verified.
