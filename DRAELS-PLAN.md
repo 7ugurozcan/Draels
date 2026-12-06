@@ -26,3 +26,9 @@ Do not announce readiness until tests and preview are verified. Record actual co
 ## 2026-12-06 — match detail
 - Read-only demo match detail dialog, score and status, keyboard-visible button. Commits c273f780f364fc7e47861bb4590cf4dda80da0a5, fb91ca2dc3645612e63f5d91dd2cc9b54e875351, d3b64a6c90af7407a84f4f59452559725b69d8a7.
 - GitHub read-back selector check: PASS. Browser runtime not tested. Official logo and preview still pending. No production changes.
+
+## 2026-12-06 — wallet simulation and accessibility
+- Explicit simulated Solana balance/network and disconnected state; removed misleading Live navigation label. Commit b4c2312cfc5616ad3b02f684d69f90b368d46a2a.
+- Validate persisted watchlist array and restore dialog opener focus. Commit 49f44b853b304d3fbd649b1194534ec14542f285.
+- GitHub exact source read-back and literal ID selector existence checks: PASS. Browser execution not performed.
+- Vercel project name search for draels returned zero projects in current scope; no deployment created. Check team scope/repo linkage next. Official logo still pending.
