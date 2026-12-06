@@ -1,0 +1,26 @@
+# Draels Account & Wallet — DEMO roadmap
+
+Baseline: feat/parol-assets @ 110502ba9465a07f2c99c3676778e0a906842809 (2026-12-06). Separate branch feat/account-wallet-demo; do not edit the sports/social branch or merge automatically. Existing static HTML/CSS/JS, fictional wallet modal, local watchlist, Vercel noindex headers. No existing authenticated backend identified in the eight-entry tree.
+
+## Checklist
+- [ ] 1. Architecture, data model, server-side sessions and revocation.
+- [ ] 2. Phantom desktop/mobile, signed ownership challenge with nonce, domain, expiry and atomic replay protection.
+- [ ] 3. Username, email verification, avatar, optional separate campaign consent, terms and age eligibility.
+- [ ] 4. Profile, settings, sessions and linked wallets.
+- [ ] 5. Demo assets, available/pending balances and history.
+- [ ] 6. Demo deposit screen, network/asset selection, valueless Devnet verification and idempotency.
+- [ ] 7. Demo withdrawal screen, simulated requests, errors and status tracking.
+- [ ] 8. Double-entry demo ledger, reconciliation and concurrency tests.
+- [ ] 9. Architecture-only hot/cold/treasury separation and key management; no custody.
+- [ ] 10. Demo administration, RBAC and audit records.
+- [ ] 11. Security, access control, API, mobile and desktop tests.
+- [ ] 12. Explicit Vercel preview, end-to-end tests, documentation and handoff.
+
+## Architecture decision record (proposed)
+Keep static UI and isolate account routes under account-demo/ and server routes under a distinct namespace. Server is authoritative; browser storage is never proof of identity or balance. Persistent transactional store is required before authenticated sessions or ledger mutations; do not substitute serverless memory. Proposed entities: users, wallet_links (unique chain/address), challenges (single-use, expiry, origin, address), sessions (hashed opaque token, expiry, revoked_at), consent_events (version, timestamp), demo_accounts, journal_entries, postings, simulated_requests (unique idempotency key per user/action), audit_events. Store no seed or private keys. Use Secure HttpOnly SameSite cookies, origin validation, CSRF protection, rate limits, least privilege and session rotation. Public preview must not solicit real personal data until privacy and access controls are verified; use fictional profile fixtures first. Demo units have no cash value and cannot be transferred to mainnet. No real payment, wagering or custody. Devnet verification only for valueless test assets, never automatic signing or transfer. Legal review, independent security audit and separate user approval required before any live financial infrastructure.
+
+## Acceptance
+Every milestone requires recorded tests, including negative cases; read-back is not runtime testing. Explicit preview target only; no production deployment or automatic merge. If shared files conflict, stop and report. No Work/Codex.
+
+## 2026-12-06
+Repository, default branch, recent commits, source tree and DRAELS-PLAN.md reviewed. Separate branch created. Architecture draft recorded; implementation and runtime tests pending. Existing wallet modal remains unchanged. Next: isolated demo session/data model prototype and tests, then persistent server design.
