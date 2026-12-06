@@ -17,3 +17,8 @@ Scope: only Draels; no Work/Codex, real wagers, wallet transactions or productio
 - [ ] Final acceptance review
 
 Do not announce readiness until tests and preview are verified. Record actual commits and test evidence each run. No browser tests or deployment verified in this update.
+
+## 2026-12-06 — community profile preview
+- Source tree and prior roadmap reviewed. Added fictional profile dialog and explicit Wallet demo label; commits 012323c02732d55bbfd1957ca2316d8409344eb1, 0264f9b810fe49c732c5b26a67304a622b9c23a3, 31cee1cd1e9586a12552802af264b24611900076.
+- Read-back static check: five profile DOM IDs match JavaScript selectors: PASS. No browser execution performed; keyboard focus and responsive layout still require runtime verification.
+- Official image not uploaded this run. Preview not deployed. Next: match detail, logo integration, browser tests and preview.
