@@ -45,3 +45,6 @@ Added and read back `.github/workflows/wallet-demo-tests.yml` (18bc92af5b18a41c7
 
 ## 2026-12-07 — verified CI and SQL integration
 GitHub Actions run 47778682166, job 146492069833, completed successfully: logs confirm 14 passed, 0 failed, 0 skipped, Node 22.23.5, 112.377403 ms. Added and read back `wallet/schema.integration.sql` (593e32947359bfbe2196a2bb666aae1bebd43c35) and disposable PostgreSQL 16 CI service (bf2c1da906052a8290a5cb7e81bd88d016343fd9). SQL integration result pending at initial lookup. No deployed database migration. Next: verify SQL CI, then adapter integration and protected connection. Milestone 1 remains open.
+
+## 2026-12-07 — verified SQL CI and adapter lifecycle
+Run 47778842193: both jobs succeeded; SQL logs confirm schema creation, inserts, delete and rollback. Added and read back `wallet/postgres.integration.mjs` (e857f1732d679dc0edc136d384a0950f26dd8c74) and CI driver step (15bafab4fe10a5cbe929c0b2763415964a2c2d86). Real adapter lifecycle test uses disposable local CI PostgreSQL only; result pending. No deployed database or API. Next: verify lifecycle CI and design protected connection. Milestone 1 remains open.
