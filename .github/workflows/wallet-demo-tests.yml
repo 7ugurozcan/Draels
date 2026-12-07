@@ -101,6 +101,15 @@ jobs:
           psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/rate-limit.sql
           psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/rate-limit-grants.sql
           node --test wallet/rate-limit.integration.mjs
+      - name: Verify owner-only quota retention
+        env:
+          PGPASSWORD: disposable_ci_only
+        run: |
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/rate-limit-cleanup.integration.sql
+          if PGOPTIONS='-c role=draels_wallet_app' psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/rate-limit-cleanup.sql > /tmp/wallet-cleanup-check.log 2>&1; then
+            echo 'Application role unexpectedly accepted'; exit 1
+          fi
+          grep -F 'Maintenance role required' /tmp/wallet-cleanup-check.log
       - name: Verify direct login isolation
         env:
           PGPASSWORD: disposable_ci_only
