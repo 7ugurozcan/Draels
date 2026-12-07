@@ -72,3 +72,6 @@ Each run must implement a concrete independent change, verify commit/readback an
 
 ## 2026-12-07 — retire one-time provider audit
 - Reviewed audit route: host/origin checks alone are not independent authentication. Five-call smoke test already reported complete. Retired route unconditionally returns 404, no credentials, cache or upstream access; added offline regression test. Existing historical deployments are not changed; protection/retention and new Preview runtime verification remain pending. No provider calls. Next: reconcile quota SQL and cache policy.
+
+## 2026-12-07 — minimize readiness disclosure
+- Commit 9ce3e6a490d15103ac4df07e92a26961c8c57ba7 removes schema, privilege and provider configuration fields from the preview readiness response and removes two diagnostic SQL queries. Exact GitHub read-back passed. Isolated Node 22 checks passed: POST preview 405, GET production 404, GET preview without available DB module 503; no-store verified. Successful database path and protected Preview runtime not tested. No provider requests or production/account-wallet changes. Next: reconcile quota schema and shared cache policy.
