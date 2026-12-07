@@ -33,3 +33,6 @@ Added and read back `wallet/session-auth.mjs` (428578ea3462b891d4f2f5cbabc082c2c
 
 ## 2026-12-07 — manual SQL schema step
 Added and read back `wallet/schema.sql` (a1ad7db2cf455088398586c378f92d2cc42dc8fb). Isolated PostgreSQL schema, demo-only users and hashed sessions, unique constraints, foreign key, expiry checks and public privilege revocation. Migration not executed; no database or runtime tests verified. Next: parameterized persistence adapter and tests; milestone 1 remains open.
+
+## 2026-12-07 — manual persistence adapter
+Added and read back `wallet/postgres-store.mjs` (76275109777cdb3fa195813ba9f82e28e95de954) and `wallet/postgres-store.test.mjs` (6f83a10754b5c052188873d193052c1fa339093e). Parameterized session/user lookup and bigint mapping; four mock-client tests authored, not executed. No live database connection or migration. Next: transactional user/session creation and revocation, then protected runtime tests. Milestone 1 remains open.
