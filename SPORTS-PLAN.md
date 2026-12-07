@@ -23,3 +23,17 @@ No upstream requests until all safety prerequisites are verified. Initial scope 
 
 ## 2026-12-07 — connection regression coverage
 - Added offline tests for preview/private gates, strict SQL reservation results, reservation-before-provider ordering and database failure. No real provider calls. Test execution pending; source read-back required. Shared cache, authenticated runtime and verified preview remain open.
+
+## 2026-12-07 — revised execution plan (supersedes earlier connectivity blockers)
+User-reported protected Preview test at 8832c92: /status 200 (1,120ms), /countries 200 (171,104ms), /leagues 200 (1254,212ms), /fixtures?date=2026-12-07 200 (116,107ms), /fixtures?live=all 200 (0,104ms). Five calls, 95 remaining. Free active. Empty live result is not proof of live coverage. Independent score comparison and rights pending. Reported Neon audit reservation one winner and cache roundtrip; general quota concurrency untested. Reported reset 03:00 Turkey (00:00 UTC); verify official policy before changing conservative rolling limits.
+- [x] Reported private runtime connectivity and five endpoint smoke tests
+- [ ] Audit test endpoint exposure and disable unnecessary diagnostic routes safely
+- [ ] Reconcile schema and enforce atomic shared quota, initial total cap 30 including reported five, rolling 10/min and 100/day; no automatic cap reset
+- [ ] Shared cache with distributed coalescing, TTL, stale fallback and sanitized errors; test with mocks and DB
+- [ ] Normalize fixture, league, country, team identifiers, time zones, null scores and status; offline tests first
+- [ ] Integrate private read-only fixture UI, then standings, team details, events, stats, lineups, H2H, players, transfers, injuries and rankings
+- [ ] Validate target league seasons and live accuracy against independent sources when live matches exist
+- [ ] Informational odds/predictions only, no wagering or transaction features; mock until verified
+- [ ] Verify commercial/data/logo rights before public distribution
+- [ ] Record each actual request, cache hit, remaining quota, freshness and test evidence; no scheduled live polling by default
+No new provider calls in this plan update. Use only protected Preview; production forbidden.

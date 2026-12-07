@@ -54,3 +54,18 @@ Do not announce readiness until tests and preview are verified. Record actual co
 
 ## 2026-12-07 — connection regression coverage
 - Added offline tests for preview/private gates, strict SQL reservation results, reservation-before-provider ordering and database failure. No real provider calls. Test execution pending; source read-back required. Shared cache, authenticated runtime and verified preview remain open.
+
+## 2026-12-07 — revised master checklist (supersedes earlier pending status)
+User supplied protected Preview test report for 8832c92: five HTTP 200 responses, 95/100 remaining, 171 countries, 1254 leagues, 116 daily fixtures, zero live fixtures. Reported automatic Git Preview, DB readiness, one-winner concurrent audit reservation and cache round trip. Not independently rerun in this update.
+- [x] Reported real provider connectivity and Git Preview pipeline
+- [ ] Audit fixed test routes, authentication, least privilege, shared cache/coalescing and quota concurrency before broader access
+- [ ] Reconcile SQL migration with deployed schema; verify provider UTC reset, retain initial 30 total cap (including five reported calls), 100/day and 10/minute
+- [ ] Normalize fixture/league/team data, UTC display, missing values, stale/error states; fixture-based offline tests
+- [ ] Private preview sports UI: daily fixtures, country/league filters, team profiles, match details, standings, statistics, live freshness labels; mock fallback
+- [ ] Verify data and logo publication rights before public exposure; no real betting or financial operations
+- [ ] Official logo, design system, discovery, search/watchlist, responsive and accessible UI
+- [ ] Social Pulse: profiles, follows, likes, comments, polls, leaderboards, clubs and rooms (demo)
+- [ ] Coordinate separate account/wallet demo task without overlapping files
+- [ ] Browser/mobile/desktop, accessibility, performance, regression and protected Preview acceptance tests
+- [ ] Final review with evidence and preview URL
+Each run must implement a concrete independent change, verify commit/readback and record actual tests. Do not repeatedly consume provider quota for hourly development.
