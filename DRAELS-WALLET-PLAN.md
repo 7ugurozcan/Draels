@@ -78,3 +78,6 @@ Run 47780743286 logs confirm 38 unit and 2 integration tests passed, zero failur
 
 ## 2026-12-07 — restricted role execution
 Run 47780889731 both jobs successful; 38 unit and 2 integration tests passed; role creation, grants and privilege assertions succeeded. Added and read back role.integration.sql (18cb806780e459fb785faabd99f9fd9090a142fd) and CI step (25e535ac57206d3d0583acd2957d2c66750f1ebe). Tests actual insert/read/revoke and denied delete/token update/DDL under SET LOCAL ROLE, rollback. Pending CI; not a direct login or deployed isolation test. Next: verify CI and dedicated instance provisioning requirements. No deployed DB or production changes. Milestone 1 remains open.
+
+## 2026-12-07 — isolation preflight
+Run 47781019881 both jobs successful; 38 unit and 2 integration tests passed; restricted role SQL insert/update and rollback succeeded, denied operations assertions passed. Added and read back isolation.sql (0d631ccb732c1a59d6a9725f12233f6b1cadec6f) and ISOLATION.md (3a3292ec2b5fc8bbd76f8838211fc70111dff65b). Read-only login/role/schema/ownership preflight and dedicated provider provisioning gate. New SQL not executed; next test direct login in disposable CI with dedicated database name and negative cases. No persistent database provisioned; physical isolation not proven. Milestone 1 remains open.
