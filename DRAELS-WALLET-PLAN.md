@@ -39,3 +39,6 @@ Added and read back `wallet/postgres-store.mjs` (76275109777cdb3fa195813ba9f82e2
 
 ## 2026-12-07 — manual atomic fixture writes
 Added and read back `wallet/postgres-write.mjs` (1398c12dedbe79d27be79aef5391ee9a440230c5) and `wallet/postgres-write.test.mjs` (0a6c6551217c7a02fed579dd93fb99a36ec9a0be). Single-statement fixture registration and identity-scoped idempotent revocation. Four mock-client tests authored, not executed. Internal fixture service only; no public signup or login endpoint. Database migration and runtime verification remain pending. Next: protected runtime test harness and isolated database connection design. Milestone 1 remains open.
+
+## 2026-12-07 — manual CI runner
+Added and read back `.github/workflows/wallet-demo-tests.yml` (18bc92af5b18a41c7cbf7a1270b09bda0f491ef0). Branch-scoped Node 22 test workflow, read-only permissions, no database credentials. Initial push workflow lookup returned no runs; runtime results not verified. Next: verify CI trigger/results, then isolated database integration design. Milestone 1 remains open.
