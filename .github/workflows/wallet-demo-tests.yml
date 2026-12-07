@@ -68,3 +68,7 @@ jobs:
             IF has_table_privilege('draels_wallet_app','draels_wallet_demo.users','DELETE') OR has_column_privilege('draels_wallet_app','draels_wallet_demo.sessions','token_hash','UPDATE') OR has_schema_privilege('draels_wallet_app','draels_wallet_demo','CREATE') THEN RAISE EXCEPTION 'Excess grants'; END IF;
           END $$;
           SQL
+      - name: Exercise restricted role
+        env:
+          PGPASSWORD: disposable_ci_only
+        run: psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/role.integration.sql
