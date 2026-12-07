@@ -80,6 +80,12 @@ jobs:
           psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/challenge-schema.sql
           psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/challenge-grants.sql
           node --test wallet/challenge.integration.mjs
+      - name: Test demo wallet identity constraints
+        env:
+          PGPASSWORD: disposable_ci_only
+        run: |
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/wallet-links.sql
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/wallet-links.integration.sql
       - name: Verify direct login isolation
         env:
           PGPASSWORD: disposable_ci_only
