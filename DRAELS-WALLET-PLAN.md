@@ -87,3 +87,6 @@ Added and read back workflow step (c4464a97f174b607d5749f53386117b35c31931b) cre
 
 ## 2026-12-07 — isolation rejection verification
 Run 47781268889 both jobs successful, 38 unit and 2 integration tests passed; direct app login preflight succeeded, logs show exact expected administrator and excess schema errors. Updated and read back workflow (92224a16527e69f927c6501c0111e7e06bf7b456) to require those exact errors rather than any failure. New CI pending. Next: protected preview readiness and dedicated provider provisioning authorization; no persistent DB or deployed API. Milestone 1 remains open.
+
+## 2026-12-07 — preview readiness handler
+Run 47781418990 logs show 38 unit and 2 integration passes and both exact rejection messages; schema job conclusion pending at inspection. Added and read back readiness.mjs (fdb16f51df99db31f93d14af5462a31c769b3145) and readiness.test.mjs (995aabfbb4843add97ef7056d9ebd4f1fdc4e874). Configuration-only readiness, no-store, sanitized errors, explicit databaseVerified:false; four tests pending. No route registered, no DB connection. Previous preview 92224a1 READY. Next verify CI, inspect branch-scoped protected route wiring and dedicated DB availability. Milestone 1 remains open.
