@@ -87,6 +87,8 @@ jobs:
           psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -c 'CREATE DATABASE draels_wallet_demo'
           psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/schema.sql
           psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/role-grants.sql
+          psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/challenge-schema.sql
+          psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/challenge-grants.sql
           psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 <<'SQL'
           ALTER ROLE draels_wallet_app PASSWORD 'disposable_role_ci_only';
           REVOKE ALL ON DATABASE draels_wallet_demo FROM PUBLIC;
@@ -94,6 +96,7 @@ jobs:
           REVOKE ALL ON SCHEMA public FROM PUBLIC;
           SQL
           PGPASSWORD=disposable_role_ci_only psql -h 127.0.0.1 -U draels_wallet_app -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql
+          WALLET_CI=1 WALLET_CI_DIRECT=1 PGPASSWORD=disposable_role_ci_only node --test wallet/challenge.integration.mjs
           if psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql > /tmp/wallet-admin-check.log 2>&1; then
             echo 'Administrator unexpectedly accepted'; exit 1
           fi
