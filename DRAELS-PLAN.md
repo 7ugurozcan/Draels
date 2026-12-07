@@ -40,3 +40,7 @@ Do not announce readiness until tests and preview are verified. Record actual co
 ## 2026-12-07 — football integration safety baseline
 - Added api/status.js, commit 6b8c96157cc9899adc1b2f403def5a4aa5440f53. Fail-closed mock status; no secret access or upstream requests. Exact read-back and isolated handler GET 503 / POST 405 checks passed. Not a real provider connection test.
 - Durable atomic quota/cache, private preview access and provider reset verification remain prerequisites. Limits: 30 initial, 100/day, 10/minute. No sports plan previously present. Existing UI untouched. Preview deployment not yet verified.
+
+## 2026-12-07 — match detail momentum
+- Added per-match illustrative momentum chart to existing match dialog, reusing the card series and clearing previous paths on open. No wallet, logo or provider changes.
+- Static patch checks passed; browser and preview verification pending. Real API remains disabled.
