@@ -81,3 +81,6 @@ Run 47780889731 both jobs successful; 38 unit and 2 integration tests passed; ro
 
 ## 2026-12-07 — isolation preflight
 Run 47781019881 both jobs successful; 38 unit and 2 integration tests passed; restricted role SQL insert/update and rollback succeeded, denied operations assertions passed. Added and read back isolation.sql (0d631ccb732c1a59d6a9725f12233f6b1cadec6f) and ISOLATION.md (3a3292ec2b5fc8bbd76f8838211fc70111dff65b). Read-only login/role/schema/ownership preflight and dedicated provider provisioning gate. New SQL not executed; next test direct login in disposable CI with dedicated database name and negative cases. No persistent database provisioned; physical isolation not proven. Milestone 1 remains open.
+
+## 2026-12-07 — direct login isolation CI
+Added and read back workflow step (c4464a97f174b607d5749f53386117b35c31931b) creating a disposable dedicated-name database, applying schema and grants, restricting PUBLIC access, and testing actual app login plus administrator and excess-schema negative cases. CI-only fixture password, no external credentials. Results pending. Negative cases currently check nonzero exit, not exact error; no TLS or physical isolation proof. Next: verify logs and refine negative assertions, then protected preview readiness. Milestone 1 remains open.
