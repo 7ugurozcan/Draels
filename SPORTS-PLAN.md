@@ -16,3 +16,5 @@ No upstream requests until all safety prerequisites are verified. Initial scope 
 - Added offline node:test regression suite for status adapter; run `node --test tests/football-status.test.js`. Execution pending; no upstream calls.
 
 - Added dependency-injected SQL reservation bridge. Runtime database client, private access, concurrency/cache and deployment remain pending. No upstream calls.
+
+- Composed internal preview-only connection check with SQL reservation bridge. No HTTP route or live client configured. Private authentication, shared cache, concurrent tests and deployment remain required. No upstream calls.
