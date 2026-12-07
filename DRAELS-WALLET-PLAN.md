@@ -30,3 +30,6 @@ Added `wallet/model.mjs` (837e43d52cc3a7ae1399e9b87a419798d1b3f479) and `wallet/
 
 ## 2026-12-07 — session lookup contract
 Added and read back `wallet/session-auth.mjs` (428578ea3462b891d4f2f5cbabc082c2c94c004d) and `wallet/session-auth.test.mjs` (7eb5f7717ecc153a05e35d91152586325bcd4f9c). Hash-based lookup, constant-time digest comparison, demo identity binding, expiry/revocation checks, fail-closed storage errors. Three additional tests authored, not executed. Store is an injected interface, not a deployed database; no endpoint or preview verified. Next: isolated transactional SQL schema and adapter design; milestone 1 remains open. No overlapping changes in branch comparison before writes.
+
+## 2026-12-07 — manual SQL schema step
+Added and read back `wallet/schema.sql` (a1ad7db2cf455088398586c378f92d2cc42dc8fb). Isolated PostgreSQL schema, demo-only users and hashed sessions, unique constraints, foreign key, expiry checks and public privilege revocation. Migration not executed; no database or runtime tests verified. Next: parameterized persistence adapter and tests; milestone 1 remains open.
