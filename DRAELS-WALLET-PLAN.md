@@ -111,3 +111,6 @@ Created non-elevated draels_wallet_app by SQL in hidden-bar-22189526 only; appli
 
 ## Portable development decision
 Current GitHub, Vercel and Neon accounts are temporary development infrastructure. Defer persistent Neon login and deployed database verification without marking milestone 1 complete; continue independent implementation with disposable PostgreSQL CI. Require reproducible migrations, environment examples and migration documentation for new accounts. Keep preview disabled until verified. Added phantom-challenge.mjs (1d552944b96ef191874cf966ec01b3d4c42bca11) and unit tests. CI pending; atomic nonce consumption, trusted origin configuration, rate limits and browser integration remain open. No public authentication endpoint.
+
+## 2026-12-07 — manual challenge replay tests
+Read back challenge store and schema; added challenge-store.test.mjs (commit 591a8680ad192a341aee062c6ec746d4529aecaa) with mock atomic concurrent consumption, replay, invalid signature and expiry cases. File verified at commit; CI pending, real PostgreSQL concurrency not yet tested. Next: disposable PostgreSQL challenge migration, minimum grants and concurrent integration test. Persistent Neon login remains deferred. No production changes.
