@@ -57,3 +57,6 @@ Run 47779668902 both jobs successful; unit logs confirm 17 passed, 0 failed, 0 s
 
 ## 2026-12-07 — mutation origin guard
 Run 47779789390 both jobs successful; unit logs confirm 20 passed, 0 failed, 0 skipped, plus lifecycle integration success. Added and read back request-guard.mjs (ec6238dea7c0945dc010b606376004d09036c615) and request-guard.test.mjs (dc66730a586c7e09577d3714b689d70a572193d6). Strict trusted HTTPS origin, POST, JSON and optional Fetch Metadata validation; CSRF mitigation helper, not authentication or complete endpoint protection. Four tests pending. Next: verify CI and integrate guard with injected session handler. No deployed API or database; Vercel access remains unverified. Milestone 1 remains open.
+
+## 2026-12-07 — internal session handler
+Run 47779924186 both jobs successful; unit logs confirm 24 passed, 0 failed, 0 skipped, plus lifecycle integration success. Added and read back session-handler.mjs (7e03c01ae127f63fdcadec2c8aabbff7efba57a6) and session-handler.test.mjs (8ff63e692672ca87bc827999c6216c960cd7eb1c). Composes cookie authentication, no-store responses, origin-guarded logout and sanitized storage errors. Four new mock tests pending. No public HTTP route or deployed DB. Next: verify CI, HTTP adapter and protected preview connection. Vercel prior 403 unresolved. Milestone 1 remains open.
