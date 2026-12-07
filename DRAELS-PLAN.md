@@ -44,3 +44,7 @@ Do not announce readiness until tests and preview are verified. Record actual co
 ## 2026-12-07 — match detail momentum
 - Added per-match illustrative momentum chart to existing match dialog, reusing the card series and clearing previous paths on open. No wallet, logo or provider changes.
 - Static patch checks passed; browser and preview verification pending. Real API remains disabled.
+
+## 2026-12-07 — search refinement
+- Search now matches multiple words in any order, ignores repeated whitespace and normalizes accents/Turkish dotted and dotless I. Sport filter remains combined with search.
+- Five isolated matching cases passed; browser and preview tests pending. No API or wallet changes.
