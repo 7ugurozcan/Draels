@@ -72,3 +72,24 @@ jobs:
         env:
           PGPASSWORD: disposable_ci_only
         run: psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/role.integration.sql
+      - name: Verify direct login isolation
+        env:
+          PGPASSWORD: disposable_ci_only
+        run: |
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -c 'CREATE DATABASE draels_wallet_demo'
+          psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/schema.sql
+          psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/role-grants.sql
+          psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 <<'SQL'
+          ALTER ROLE draels_wallet_app PASSWORD 'disposable_role_ci_only';
+          REVOKE ALL ON DATABASE draels_wallet_demo FROM PUBLIC;
+          GRANT CONNECT ON DATABASE draels_wallet_demo TO draels_wallet_app;
+          REVOKE ALL ON SCHEMA public FROM PUBLIC;
+          SQL
+          PGPASSWORD=disposable_role_ci_only psql -h 127.0.0.1 -U draels_wallet_app -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql
+          if psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql; then
+            echo 'Administrator unexpectedly accepted'; exit 1
+          fi
+          psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -c 'GRANT USAGE ON SCHEMA public TO draels_wallet_app'
+          if PGPASSWORD=disposable_role_ci_only psql -h 127.0.0.1 -U draels_wallet_app -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql; then
+            echo 'Excess schema access unexpectedly accepted'; exit 1
+          fi
