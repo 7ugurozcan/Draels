@@ -1,0 +1,23 @@
+name: Wallet DEMO tests
+on:
+  push:
+    branches: [feat/account-wallet-demo]
+    paths:
+      - 'wallet/**'
+      - '.github/workflows/wallet-demo-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  wallet-tests:
+    if: github.ref == 'refs/heads/feat/account-wallet-demo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test wallet/*.test.mjs
