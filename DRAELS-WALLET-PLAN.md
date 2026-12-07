@@ -36,3 +36,6 @@ Added and read back `wallet/schema.sql` (a1ad7db2cf455088398586c378f92d2cc42dc8f
 
 ## 2026-12-07 — manual persistence adapter
 Added and read back `wallet/postgres-store.mjs` (76275109777cdb3fa195813ba9f82e28e95de954) and `wallet/postgres-store.test.mjs` (6f83a10754b5c052188873d193052c1fa339093e). Parameterized session/user lookup and bigint mapping; four mock-client tests authored, not executed. No live database connection or migration. Next: transactional user/session creation and revocation, then protected runtime tests. Milestone 1 remains open.
+
+## 2026-12-07 — manual atomic fixture writes
+Added and read back `wallet/postgres-write.mjs` (1398c12dedbe79d27be79aef5391ee9a440230c5) and `wallet/postgres-write.test.mjs` (0a6c6551217c7a02fed579dd93fb99a36ec9a0be). Single-statement fixture registration and identity-scoped idempotent revocation. Four mock-client tests authored, not executed. Internal fixture service only; no public signup or login endpoint. Database migration and runtime verification remain pending. Next: protected runtime test harness and isolated database connection design. Milestone 1 remains open.
