@@ -78,3 +78,6 @@ Each run must implement a concrete independent change, verify commit/readback an
 
 ## 2026-12-07 — fixture normalization baseline
 - Commit 130fffc2c4cd9a14d990021c5e3706344cf6d8e4 adds offline fixture normalization. Node 22.16.0: five assertions passed (UTC offset, zero score, null score, invalid ID, missing timezone); exact GitHub read-back passed. Not wired into runtime or UI. Quota draft still differs from no-argument runtime bridge; migration and shared cache remain pending. No provider calls or production/account-wallet changes.
+
+## 2026-12-07 — local request coalescing
+- Added process-local single-flight helper (de870da573f7f6676e64758cebeadea570cc373b) and three node:test cases (5069527d39fd52a08962ff297cbae9d6f7c8027d). Exact read-back passed for both. Runtime tests not executed this turn. Not distributed, not wired into runtime; durable cache TTL, lease/coalescing and quota migration remain pending. No provider calls or production/account-wallet changes.
