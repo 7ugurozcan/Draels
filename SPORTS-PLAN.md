@@ -37,3 +37,6 @@ User-reported protected Preview test at 8832c92: /status 200 (1,120ms), /countri
 - [ ] Verify commercial/data/logo rights before public distribution
 - [ ] Record each actual request, cache hit, remaining quota, freshness and test evidence; no scheduled live polling by default
 No new provider calls in this plan update. Use only protected Preview; production forbidden.
+
+## 2026-12-07 — retire one-time provider audit
+- Reviewed audit route: host/origin checks alone are not independent authentication. Five-call smoke test already reported complete. Retired route unconditionally returns 404, no credentials, cache or upstream access; added offline regression test. Existing historical deployments are not changed; protection/retention and new Preview runtime verification remain pending. No provider calls. Next: reconcile quota SQL and cache policy.

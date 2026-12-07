@@ -69,3 +69,6 @@ User supplied protected Preview test report for 8832c92: five HTTP 200 responses
 - [ ] Browser/mobile/desktop, accessibility, performance, regression and protected Preview acceptance tests
 - [ ] Final review with evidence and preview URL
 Each run must implement a concrete independent change, verify commit/readback and record actual tests. Do not repeatedly consume provider quota for hourly development.
+
+## 2026-12-07 — retire one-time provider audit
+- Reviewed audit route: host/origin checks alone are not independent authentication. Five-call smoke test already reported complete. Retired route unconditionally returns 404, no credentials, cache or upstream access; added offline regression test. Existing historical deployments are not changed; protection/retention and new Preview runtime verification remain pending. No provider calls. Next: reconcile quota SQL and cache policy.
