@@ -45,3 +45,13 @@ jobs:
         run: |
           psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/schema.sql
           psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/schema.integration.sql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install CI-only PostgreSQL driver
+        run: npm install --prefix wallet --no-save --no-package-lock --ignore-scripts pg@8.16.3
+      - name: Test real adapter lifecycle
+        env:
+          WALLET_CI: '1'
+          PGPASSWORD: disposable_ci_only
+        run: node --test wallet/postgres.integration.mjs
