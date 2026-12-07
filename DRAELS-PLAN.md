@@ -48,3 +48,6 @@ Do not announce readiness until tests and preview are verified. Record actual co
 ## 2026-12-07 — search refinement
 - Search now matches multiple words in any order, ignores repeated whitespace and normalizes accents/Turkish dotted and dotless I. Sport filter remains combined with search.
 - Five isolated matching cases passed; browser and preview tests pending. No API or wallet changes.
+
+## 2026-12-07 — durable quota design
+- Added SPORTS-PLAN.md and proposed transactional PostgreSQL quota schema under docs. Not provisioned, executed or connected; runtime remains fail-closed. No provider requests. Database concurrency and rolling-window policy require validation.

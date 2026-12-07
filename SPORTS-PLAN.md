@@ -1,0 +1,11 @@
+# Football integration — private demo
+- [x] Fail-closed status handler
+- [x] Draft transactional quota SQL (not applied)
+- [ ] Approve and provision private durable storage; grant only server role
+- [ ] Verify provider reset policy and rate window; fixed UTC minute draft may need rolling-window replacement
+- [ ] Test concurrent reservations, limits, rollover, initial-scope enforcement and failure handling against actual database
+- [ ] Add shared cache and distributed request coalescing
+- [ ] Verify protected preview and runtime credentials without disclosure
+- [ ] Test status then data endpoints, maximum 30 initial requests; record counts, errors, seasons and freshness
+- [ ] Verify publication rights before exposing real data
+No upstream requests until all safety prerequisites are verified. Initial scope must be enforced server-side, never supplied by public clients.
