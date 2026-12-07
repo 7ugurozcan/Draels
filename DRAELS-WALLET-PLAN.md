@@ -96,3 +96,6 @@ Runs 47781418990 and 47781546984 both jobs successful; latest 42 unit + 2 integr
 
 ## 2026-12-07 — deployed disabled readiness
 Run 47781721430 both jobs successful: 43 unit + 2 integration. Vercel authenticated fetch of a30ee6e preview /api/wallet-readiness returned HTTP 404, JSON {"ok":false}, no-store, noindex, nosniff. Connector may create/reuse temporary 23h share link; no link disclosed or project protection settings changed. Added and read back preview-smoke.mjs (ac3e07dc52873cf59fcb6a489eae33ce7c4344dc) and tests (6620d73222481d9f3ce41fb97af07295d25c829b), two pending. Pure assertion helper, not automated network test. Next verify CI and dedicated DB availability; enabled API and persistent DB not verified. Milestone 1 remains open.
+
+## 2026-12-07 — explicit branch gate
+Run 47781878272 both jobs successful: 45 unit + 2 integration. Vercel branch env metadata lookup (no decrypt) returned no WALLET_ variables. Added and read back preview-gate.mjs (2bdaf0f920c7b6a56971439d98c8ba5ef933aa59), tests (5b27a9871d24343cbe3079e26d175fd19721f98c), and readiness route gate (800280bb3af62fbddf0dd711e769bd0021010735). Requires exact branch, preview and flag. Three tests pending; no env changed. Next verify CI and route, obtain dedicated DB provisioning path; no persistent DB credentials available in branch metadata. Milestone 1 remains open.
