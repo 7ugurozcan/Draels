@@ -90,3 +90,6 @@ Run 47781268889 both jobs successful, 38 unit and 2 integration tests passed; di
 
 ## 2026-12-07 — preview readiness handler
 Run 47781418990 logs show 38 unit and 2 integration passes and both exact rejection messages; schema job conclusion pending at inspection. Added and read back readiness.mjs (fdb16f51df99db31f93d14af5462a31c769b3145) and readiness.test.mjs (995aabfbb4843add97ef7056d9ebd4f1fdc4e874). Configuration-only readiness, no-store, sanitized errors, explicit databaseVerified:false; four tests pending. No route registered, no DB connection. Previous preview 92224a1 READY. Next verify CI, inspect branch-scoped protected route wiring and dedicated DB availability. Milestone 1 remains open.
+
+## 2026-12-07 — Vercel readiness route
+Runs 47781418990 and 47781546984 both jobs successful; latest 42 unit + 2 integration passed. Branch has vercel.json, no package.json or api directory before change (404). Added and read back api/wallet-readiness.mjs (8af2ab10f890fef3230795d938a8230b602d2b45) and bridge test (a30ee6e6456164c0c1575c215f074c44f8b97c98). Disabled by default; no DB connection. New CI and deployed route verification pending. Next verify Vercel build/protection and disabled HTTP response, then dedicated database provisioning. Milestone 1 remains open.
