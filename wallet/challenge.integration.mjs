@@ -5,9 +5,14 @@ import {createChallengeStore} from './challenge-store.mjs';
 import {challengeMessage} from './phantom-challenge.mjs';
 import pg from 'pg';
 test('PostgreSQL concurrent nonce consumption under restricted role',{skip:process.env.WALLET_CI!=='1'},async()=>{
- const clients=[new pg.Client({host:'127.0.0.1',user:'wallet_ci',database:'wallet_ci'}),new pg.Client({host:'127.0.0.1',user:'wallet_ci',database:'wallet_ci'})];
+ const direct=process.env.WALLET_CI_DIRECT==='1';
+ const config={host:'127.0.0.1',user:direct?'draels_wallet_app':'wallet_ci',database:direct?'draels_wallet_demo':'wallet_ci'};
+ const clients=[new pg.Client(config),new pg.Client(config)];
  try {
-  for(const c of clients){await c.connect();await c.query('SET ROLE draels_wallet_app');}
+  for(const c of clients){await c.connect();if(!direct)await c.query('SET ROLE draels_wallet_app');
+   const {rows:[identity]}=await c.query('SELECT current_user AS role, session_user AS login');
+   assert.equal(identity.role,'draels_wallet_app');
+   if(direct)assert.equal(identity.login,'draels_wallet_app');}
   const {publicKey,privateKey}=generateKeyPairSync('ed25519');
   const raw=publicKey.export({format:'der',type:'spki'}).subarray(-32);
   const alphabet='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
