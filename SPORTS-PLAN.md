@@ -9,3 +9,6 @@
 - [ ] Test status then data endpoints, maximum 30 initial requests; record counts, errors, seasons and freshness
 - [ ] Verify publication rights before exposing real data
 No upstream requests until all safety prerequisites are verified. Initial scope must be enforced server-side, never supplied by public clients.
+
+## Status adapter
+- Server-only status adapter drafted; no HTTP route, no runtime wiring. Neon reservation function installed; sequential minute and initial-cap tests passed in rolled-back transactions. Concurrent tests, shared cache, private runtime verification and preview still pending. No upstream calls.
