@@ -102,3 +102,6 @@ Run 47781878272 both jobs successful: 45 unit + 2 integration. Vercel branch env
 
 ## 2026-12-07 — branch gate handler boundary
 Run 47782042769 both jobs successful: 48 unit + 2 integration. Added and read back handler boundary test (6dede4380111bbd7cca602d8255259a3577a4418) for wrong branch 404 and configured wallet branch 200 with databaseVerified:false, using fixture environment only. CI pending. Vercel fec3427 READY, 6dede43 BUILDING. Persistent DB provisioning remains blocked by absent wallet-specific configuration; request separate provider authorization or user-provisioned dedicated DB, do not reuse sports DB. No environment changes. Milestone 1 remains open.
+
+## 2026-12-07 — dedicated Neon provisioning
+User approved Neon scope for wallet. Created isolated Free personal-org project hidden-bar-22189526, Frankfurt PostgreSQL 16, branch br-curly-boat-bh8ay67p, database draels_wallet_demo, owner draels_wallet_owner, 0.25 CU. Initial custom suspend interval rejected HTTP 412; retried without override, provider returned suspend_timeout_seconds:0 (effective behavior unverified). Verified database/owner and applied existing schema.sql transaction; users and sessions tables confirmed. No other projects changed. App role, isolation preflight, Vercel secrets and enabled API pending. Milestone 1 remains open.
