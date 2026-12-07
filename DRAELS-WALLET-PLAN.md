@@ -75,3 +75,6 @@ Run 47780603470 logs confirm 34 unit and 2 integration tests passed, zero failur
 
 ## 2026-12-07 — least privilege grants
 Run 47780743286 logs confirm 38 unit and 2 integration tests passed, zero failures/skips. Added and read back role-grants.sql (081ef9931585ed3eab2b8c60080cf1881f7e0b91) and disposable CI privilege assertions (d96add10a7336d6e464e5c38c352af3f0692be09). Grants limited to schema usage, select/insert and session revoked_at update; rejects elevated roles and memberships. CI result pending. Ownership, public grants outside schema and dedicated instance still require review; no deployed migration or credentials. Next: verify CI and actual restricted-role operations. Milestone 1 remains open.
+
+## 2026-12-07 — restricted role execution
+Run 47780889731 both jobs successful; 38 unit and 2 integration tests passed; role creation, grants and privilege assertions succeeded. Added and read back role.integration.sql (18cb806780e459fb785faabd99f9fd9090a142fd) and CI step (25e535ac57206d3d0583acd2957d2c66750f1ebe). Tests actual insert/read/revoke and denied delete/token update/DDL under SET LOCAL ROLE, rollback. Pending CI; not a direct login or deployed isolation test. Next: verify CI and dedicated instance provisioning requirements. No deployed DB or production changes. Milestone 1 remains open.
