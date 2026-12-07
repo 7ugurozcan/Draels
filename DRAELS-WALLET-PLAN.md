@@ -66,3 +66,6 @@ Run 47780117844 both jobs successful; unit logs confirm 28 passed, 0 failed, 0 s
 
 ## 2026-12-07 — HTTP/PostgreSQL lifecycle
 Run 47780253250 both jobs successful; unit logs confirm 31 passed, 0 failed, 0 skipped, plus lifecycle integration success. Extended and read back postgres.integration.mjs (4e7a28d3c864c6a1b6e11adb4c25611c5a37bd80) with Fetch Request/Response session, cross-origin logout rejection, valid logout and revoked token rejection against disposable PostgreSQL. New test pending. In-process HTTP adapter integration, not network or deployed E2E. Next: verify CI and resolve Vercel access before persistent connection. Milestone 1 remains open.
+
+## 2026-12-07 — runtime composition
+Run 47780390108 logs confirm 31 unit and 2 PostgreSQL integration tests passed, zero failures/skips. Previous Vercel listing recovered: commit 4e7a28d READY at draels-d178bqmwo-thecryptopublic.vercel.app. Added and read back runtime.mjs (e2da4f79440f062bdd8925817bce3c6d1e313a4c) and runtime.test.mjs (4fc05f69fe33a1b8d78d5e4f1d6bd2c0c832a83c). Injected client, preview gate and current_database name check; name alone does not prove isolation or bind client to configured URL. Three tests pending. Next: verify CI, design trusted client factory and dedicated role/instance checks before connecting. No deployed DB or public API. Milestone 1 remains open.
