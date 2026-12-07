@@ -63,3 +63,6 @@ Run 47779924186 both jobs successful; unit logs confirm 24 passed, 0 failed, 0 s
 
 ## 2026-12-07 — internal HTTP adapter
 Run 47780117844 both jobs successful; unit logs confirm 28 passed, 0 failed, 0 skipped, plus lifecycle integration success. Added and read back http-adapter.mjs (d53a437afcdebaf23cafaf1987d0a75e34b03559) and http-adapter.test.mjs (ce41f9c4d4a9591491c92bbf610d5db7d0f95aed). Fetch Request/Response mapping, preview opt-in gate, no-store, sanitized exceptions. Three tests pending. No public route, persistent DB or verified preview. Next: verify CI, compose HTTP handler with actual session lifecycle integration; resolve preview access before deployment. Milestone 1 remains open.
+
+## 2026-12-07 — HTTP/PostgreSQL lifecycle
+Run 47780253250 both jobs successful; unit logs confirm 31 passed, 0 failed, 0 skipped, plus lifecycle integration success. Extended and read back postgres.integration.mjs (4e7a28d3c864c6a1b6e11adb4c25611c5a37bd80) with Fetch Request/Response session, cross-origin logout rejection, valid logout and revoked token rejection against disposable PostgreSQL. New test pending. In-process HTTP adapter integration, not network or deployed E2E. Next: verify CI and resolve Vercel access before persistent connection. Milestone 1 remains open.
