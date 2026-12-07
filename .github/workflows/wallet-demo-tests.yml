@@ -55,3 +55,16 @@ jobs:
           WALLET_CI: '1'
           PGPASSWORD: disposable_ci_only
         run: node --test wallet/postgres.integration.mjs
+      - name: Verify least privilege grants
+        env:
+          PGPASSWORD: disposable_ci_only
+        run: |
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -c 'CREATE ROLE draels_wallet_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS'
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/role-grants.sql
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 <<'SQL'
+          DO $$
+          BEGIN
+            IF NOT has_table_privilege('draels_wallet_app','draels_wallet_demo.users','INSERT') OR NOT has_column_privilege('draels_wallet_app','draels_wallet_demo.sessions','revoked_at','UPDATE') THEN RAISE EXCEPTION 'Missing grants'; END IF;
+            IF has_table_privilege('draels_wallet_app','draels_wallet_demo.users','DELETE') OR has_column_privilege('draels_wallet_app','draels_wallet_demo.sessions','token_hash','UPDATE') OR has_schema_privilege('draels_wallet_app','draels_wallet_demo','CREATE') THEN RAISE EXCEPTION 'Excess grants'; END IF;
+          END $$;
+          SQL
