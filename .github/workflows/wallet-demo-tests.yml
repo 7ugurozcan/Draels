@@ -93,6 +93,14 @@ jobs:
         run: |
           psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/wallet-links-grants.sql
           node --test wallet/wallet-login.integration.mjs
+      - name: Test shared wallet quota
+        env:
+          WALLET_CI: '1'
+          PGPASSWORD: disposable_ci_only
+        run: |
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/rate-limit.sql
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/rate-limit-grants.sql
+          node --test wallet/rate-limit.integration.mjs
       - name: Verify direct login isolation
         env:
           PGPASSWORD: disposable_ci_only
