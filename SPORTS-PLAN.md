@@ -14,3 +14,5 @@ No upstream requests until all safety prerequisites are verified. Initial scope 
 - Server-only status adapter drafted; no HTTP route, no runtime wiring. Neon reservation function installed; sequential minute and initial-cap tests passed in rolled-back transactions. Concurrent tests, shared cache, private runtime verification and preview still pending. No upstream calls.
 
 - Added offline node:test regression suite for status adapter; run `node --test tests/football-status.test.js`. Execution pending; no upstream calls.
+
+- Added dependency-injected SQL reservation bridge. Runtime database client, private access, concurrency/cache and deployment remain pending. No upstream calls.
