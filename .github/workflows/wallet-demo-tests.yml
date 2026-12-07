@@ -72,6 +72,14 @@ jobs:
         env:
           PGPASSWORD: disposable_ci_only
         run: psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/role.integration.sql
+      - name: Test challenge migration and concurrent consumption
+        env:
+          WALLET_CI: '1'
+          PGPASSWORD: disposable_ci_only
+        run: |
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/challenge-schema.sql
+          psql -h 127.0.0.1 -U wallet_ci -d wallet_ci -v ON_ERROR_STOP=1 -f wallet/challenge-grants.sql
+          node --test wallet/challenge.integration.mjs
       - name: Verify direct login isolation
         env:
           PGPASSWORD: disposable_ci_only
