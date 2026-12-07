@@ -54,3 +54,6 @@ Run 47779014564 both jobs successful; job 146493150494 logs confirm lifecycle te
 
 ## 2026-12-07 — secure session cookies
 Run 47779668902 both jobs successful; unit logs confirm 17 passed, 0 failed, 0 skipped, plus PostgreSQL lifecycle job success. Added and read back session-cookie.mjs (441a9c87028bc28e671bfca0c95c97a3907fad50) and session-cookie.test.mjs (e9529fecb9f8b1f443a8a05bde799ba927fb7aa9). Host-only Secure HttpOnly SameSite Strict cookies, 30-minute max age, clearing and duplicate/malformed rejection. Three new tests pending. No HTTP endpoint or database connection. Next: verify CI and add origin/CSRF guard; deployed preview access remains unverified. Milestone 1 remains open.
+
+## 2026-12-07 — mutation origin guard
+Run 47779789390 both jobs successful; unit logs confirm 20 passed, 0 failed, 0 skipped, plus lifecycle integration success. Added and read back request-guard.mjs (ec6238dea7c0945dc010b606376004d09036c615) and request-guard.test.mjs (dc66730a586c7e09577d3714b689d70a572193d6). Strict trusted HTTPS origin, POST, JSON and optional Fetch Metadata validation; CSRF mitigation helper, not authentication or complete endpoint protection. Four tests pending. Next: verify CI and integrate guard with injected session handler. No deployed API or database; Vercel access remains unverified. Milestone 1 remains open.
