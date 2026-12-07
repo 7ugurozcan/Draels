@@ -53,6 +53,7 @@ async function provider(path){
 
 module.exports=async function(req,res){
  res.setHeader('Cache-Control','private, no-store');
+ res.setHeader('Referrer-Policy','same-origin');
  res.setHeader('X-Content-Type-Options','nosniff');
  res.setHeader('Content-Security-Policy',"default-src 'none'; form-action 'self'; frame-ancestors 'none'");
  const host=process.env.VERCEL_URL;
@@ -60,7 +61,7 @@ module.exports=async function(req,res){
   return res.status(404).json({ok:false});
  }
  if(req.method==='GET'){
-  return res.status(200).send('<!doctype html><title>Draels private Preview audit</title><h1>Draels private Preview audit</h1><form method="post"><button>Run bounded audit</button></form>');
+  return res.status(200).send('<!doctype html><meta name="referrer" content="same-origin"><title>Draels private Preview audit</title><h1>Draels private Preview audit</h1><form method="post"><button>Run bounded audit</button></form>');
  }
  if(req.method!=='POST'||req.headers.origin!=='https://'+host)return res.status(403).json({ok:false});
  if(!process.env.API_FOOTBALL_KEY||!process.env.DATABASE_URL)return res.status(503).json({ok:false,reason:'runtime_configuration'});
