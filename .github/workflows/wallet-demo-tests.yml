@@ -86,10 +86,12 @@ jobs:
           REVOKE ALL ON SCHEMA public FROM PUBLIC;
           SQL
           PGPASSWORD=disposable_role_ci_only psql -h 127.0.0.1 -U draels_wallet_app -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql
-          if psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql; then
+          if psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql > /tmp/wallet-admin-check.log 2>&1; then
             echo 'Administrator unexpectedly accepted'; exit 1
           fi
+          grep -F 'ERROR:  Unexpected database or login' /tmp/wallet-admin-check.log
           psql -h 127.0.0.1 -U wallet_ci -d draels_wallet_demo -v ON_ERROR_STOP=1 -c 'GRANT USAGE ON SCHEMA public TO draels_wallet_app'
-          if PGPASSWORD=disposable_role_ci_only psql -h 127.0.0.1 -U draels_wallet_app -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql; then
+          if PGPASSWORD=disposable_role_ci_only psql -h 127.0.0.1 -U draels_wallet_app -d draels_wallet_demo -v ON_ERROR_STOP=1 -f wallet/isolation.sql > /tmp/wallet-schema-check.log 2>&1; then
             echo 'Excess schema access unexpectedly accepted'; exit 1
           fi
+          grep -F 'ERROR:  Unexpected accessible schema' /tmp/wallet-schema-check.log
