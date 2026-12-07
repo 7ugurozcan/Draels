@@ -84,3 +84,6 @@ Run 47781019881 both jobs successful; 38 unit and 2 integration tests passed; re
 
 ## 2026-12-07 — direct login isolation CI
 Added and read back workflow step (c4464a97f174b607d5749f53386117b35c31931b) creating a disposable dedicated-name database, applying schema and grants, restricting PUBLIC access, and testing actual app login plus administrator and excess-schema negative cases. CI-only fixture password, no external credentials. Results pending. Negative cases currently check nonzero exit, not exact error; no TLS or physical isolation proof. Next: verify logs and refine negative assertions, then protected preview readiness. Milestone 1 remains open.
+
+## 2026-12-07 — isolation rejection verification
+Run 47781268889 both jobs successful, 38 unit and 2 integration tests passed; direct app login preflight succeeded, logs show exact expected administrator and excess schema errors. Updated and read back workflow (92224a16527e69f927c6501c0111e7e06bf7b456) to require those exact errors rather than any failure. New CI pending. Next: protected preview readiness and dedicated provider provisioning authorization; no persistent DB or deployed API. Milestone 1 remains open.
