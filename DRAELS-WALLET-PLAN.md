@@ -72,3 +72,6 @@ Run 47780390108 logs confirm 31 unit and 2 PostgreSQL integration tests passed, 
 
 ## 2026-12-07 — scoped connection manager
 Run 47780603470 logs confirm 34 unit and 2 integration tests passed, zero failures/skips. Added and read back connection.mjs (54d9cdbbf897ccf8f05636670ee3d00495f4de0f) and connection.test.mjs (4280ea9b60dee3c2229173acce71e201d1a86cef). Dedicated role name, explicit TLS verification, restricted URL options, five-second connection/statement timeouts and finally cleanup. Four mock tests pending. Role name does not establish least privilege or instance isolation; no actual credentials, DB or public route. Next: verify CI and design least-privilege grants and isolated instance verification. Milestone 1 remains open.
+
+## 2026-12-07 — least privilege grants
+Run 47780743286 logs confirm 38 unit and 2 integration tests passed, zero failures/skips. Added and read back role-grants.sql (081ef9931585ed3eab2b8c60080cf1881f7e0b91) and disposable CI privilege assertions (d96add10a7336d6e464e5c38c352af3f0692be09). Grants limited to schema usage, select/insert and session revoked_at update; rejects elevated roles and memberships. CI result pending. Ownership, public grants outside schema and dedicated instance still require review; no deployed migration or credentials. Next: verify CI and actual restricted-role operations. Milestone 1 remains open.
