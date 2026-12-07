@@ -43,3 +43,6 @@ No new provider calls in this plan update. Use only protected Preview; productio
 
 ## 2026-12-07 — minimize readiness disclosure
 - Commit 9ce3e6a490d15103ac4df07e92a26961c8c57ba7 removes schema, privilege and provider configuration fields from the preview readiness response and removes two diagnostic SQL queries. Exact GitHub read-back passed. Isolated Node 22 checks passed: POST preview 405, GET production 404, GET preview without available DB module 503; no-store verified. Successful database path and protected Preview runtime not tested. No provider requests or production/account-wallet changes. Next: reconcile quota schema and shared cache policy.
+
+## 2026-12-07 — fixture normalization baseline
+- Commit 130fffc2c4cd9a14d990021c5e3706344cf6d8e4 adds offline fixture normalization. Node 22.16.0: five assertions passed (UTC offset, zero score, null score, invalid ID, missing timezone); exact GitHub read-back passed. Not wired into runtime or UI. Quota draft still differs from no-argument runtime bridge; migration and shared cache remain pending. No provider calls or production/account-wallet changes.
