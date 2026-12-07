@@ -48,3 +48,6 @@ GitHub Actions run 47778682166, job 146492069833, completed successfully: logs c
 
 ## 2026-12-07 — verified SQL CI and adapter lifecycle
 Run 47778842193: both jobs succeeded; SQL logs confirm schema creation, inserts, delete and rollback. Added and read back `wallet/postgres.integration.mjs` (e857f1732d679dc0edc136d384a0950f26dd8c74) and CI driver step (15bafab4fe10a5cbe929c0b2763415964a2c2d86). Real adapter lifecycle test uses disposable local CI PostgreSQL only; result pending. No deployed database or API. Next: verify lifecycle CI and design protected connection. Milestone 1 remains open.
+
+## 2026-12-07 — verified lifecycle and preview configuration
+Run 47779014564 both jobs successful; job 146493150494 logs confirm lifecycle test 1 passed, 0 failed, 0 skipped; prior 14 unit tests successful. Added and read back preview-config.mjs (efce9f341ff9c2fc3410435d258678be3d6d0f49) and preview-config.test.mjs (35d0ef4772b76ae563da8ae08ce31fc007ffd678). Preview-only opt-in, dedicated database name and TLS verify-full guard; not proof of actual database isolation. Three new tests pending CI. No credentials configured, connection opened or deployed migration. Next: verify guard CI, provision isolated connection only after preview access and database identity verified. Milestone 1 remains open.
