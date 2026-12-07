@@ -27,3 +27,6 @@ Repository, default branch, recent commits, source tree and DRAELS-PLAN.md revie
 
 ## 2026-12-07 — isolated model prototype
 Added `wallet/model.mjs` (837e43d52cc3a7ae1399e9b87a419798d1b3f479) and `wallet/model.test.mjs` (7ad0a352ef817703fdcc43fb40e9db992c5ed23e); both read back from GitHub. Username validation, demo defaults, opaque random session token, SHA-256 storage representation, 30-minute expiry and revocation helpers. Three node:test cases authored; runtime not executed. No API, persistent store or preview verified. Milestone 1 remains open. Next: transactional persistence design and session lookup/verification with negative tests. No shared files changed.
+
+## 2026-12-07 — session lookup contract
+Added and read back `wallet/session-auth.mjs` (428578ea3462b891d4f2f5cbabc082c2c94c004d) and `wallet/session-auth.test.mjs` (7eb5f7717ecc153a05e35d91152586325bcd4f9c). Hash-based lookup, constant-time digest comparison, demo identity binding, expiry/revocation checks, fail-closed storage errors. Three additional tests authored, not executed. Store is an injected interface, not a deployed database; no endpoint or preview verified. Next: isolated transactional SQL schema and adapter design; milestone 1 remains open. No overlapping changes in branch comparison before writes.
