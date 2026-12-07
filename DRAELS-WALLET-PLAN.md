@@ -99,3 +99,6 @@ Run 47781721430 both jobs successful: 43 unit + 2 integration. Vercel authentica
 
 ## 2026-12-07 — explicit branch gate
 Run 47781878272 both jobs successful: 45 unit + 2 integration. Vercel branch env metadata lookup (no decrypt) returned no WALLET_ variables. Added and read back preview-gate.mjs (2bdaf0f920c7b6a56971439d98c8ba5ef933aa59), tests (5b27a9871d24343cbe3079e26d175fd19721f98c), and readiness route gate (800280bb3af62fbddf0dd711e769bd0021010735). Requires exact branch, preview and flag. Three tests pending; no env changed. Next verify CI and route, obtain dedicated DB provisioning path; no persistent DB credentials available in branch metadata. Milestone 1 remains open.
+
+## 2026-12-07 — branch gate handler boundary
+Run 47782042769 both jobs successful: 48 unit + 2 integration. Added and read back handler boundary test (6dede4380111bbd7cca602d8255259a3577a4418) for wrong branch 404 and configured wallet branch 200 with databaseVerified:false, using fixture environment only. CI pending. Vercel fec3427 READY, 6dede43 BUILDING. Persistent DB provisioning remains blocked by absent wallet-specific configuration; request separate provider authorization or user-provisioned dedicated DB, do not reuse sports DB. No environment changes. Milestone 1 remains open.
