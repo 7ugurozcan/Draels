@@ -42,3 +42,6 @@ Added and read back `wallet/postgres-write.mjs` (1398c12dedbe79d27be79aef5391ee9
 
 ## 2026-12-07 — manual CI runner
 Added and read back `.github/workflows/wallet-demo-tests.yml` (18bc92af5b18a41c7cbf7a1270b09bda0f491ef0). Branch-scoped Node 22 test workflow, read-only permissions, no database credentials. Initial push workflow lookup returned no runs; runtime results not verified. Next: verify CI trigger/results, then isolated database integration design. Milestone 1 remains open.
+
+## 2026-12-07 — verified CI and SQL integration
+GitHub Actions run 47778682166, job 146492069833, completed successfully: logs confirm 14 passed, 0 failed, 0 skipped, Node 22.23.5, 112.377403 ms. Added and read back `wallet/schema.integration.sql` (593e32947359bfbe2196a2bb666aae1bebd43c35) and disposable PostgreSQL 16 CI service (bf2c1da906052a8290a5cb7e81bd88d016343fd9). SQL integration result pending at initial lookup. No deployed database migration. Next: verify SQL CI, then adapter integration and protected connection. Milestone 1 remains open.
