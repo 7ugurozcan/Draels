@@ -93,3 +93,6 @@ Run 47781418990 logs show 38 unit and 2 integration passes and both exact reject
 
 ## 2026-12-07 — Vercel readiness route
 Runs 47781418990 and 47781546984 both jobs successful; latest 42 unit + 2 integration passed. Branch has vercel.json, no package.json or api directory before change (404). Added and read back api/wallet-readiness.mjs (8af2ab10f890fef3230795d938a8230b602d2b45) and bridge test (a30ee6e6456164c0c1575c215f074c44f8b97c98). Disabled by default; no DB connection. New CI and deployed route verification pending. Next verify Vercel build/protection and disabled HTTP response, then dedicated database provisioning. Milestone 1 remains open.
+
+## 2026-12-07 — deployed disabled readiness
+Run 47781721430 both jobs successful: 43 unit + 2 integration. Vercel authenticated fetch of a30ee6e preview /api/wallet-readiness returned HTTP 404, JSON {"ok":false}, no-store, noindex, nosniff. Connector may create/reuse temporary 23h share link; no link disclosed or project protection settings changed. Added and read back preview-smoke.mjs (ac3e07dc52873cf59fcb6a489eae33ce7c4344dc) and tests (6620d73222481d9f3ce41fb97af07295d25c829b), two pending. Pure assertion helper, not automated network test. Next verify CI and dedicated DB availability; enabled API and persistent DB not verified. Milestone 1 remains open.
