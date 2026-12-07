@@ -60,3 +60,6 @@ Run 47779789390 both jobs successful; unit logs confirm 20 passed, 0 failed, 0 s
 
 ## 2026-12-07 — internal session handler
 Run 47779924186 both jobs successful; unit logs confirm 24 passed, 0 failed, 0 skipped, plus lifecycle integration success. Added and read back session-handler.mjs (7e03c01ae127f63fdcadec2c8aabbff7efba57a6) and session-handler.test.mjs (8ff63e692672ca87bc827999c6216c960cd7eb1c). Composes cookie authentication, no-store responses, origin-guarded logout and sanitized storage errors. Four new mock tests pending. No public HTTP route or deployed DB. Next: verify CI, HTTP adapter and protected preview connection. Vercel prior 403 unresolved. Milestone 1 remains open.
+
+## 2026-12-07 — internal HTTP adapter
+Run 47780117844 both jobs successful; unit logs confirm 28 passed, 0 failed, 0 skipped, plus lifecycle integration success. Added and read back http-adapter.mjs (d53a437afcdebaf23cafaf1987d0a75e34b03559) and http-adapter.test.mjs (ce41f9c4d4a9591491c92bbf610d5db7d0f95aed). Fetch Request/Response mapping, preview opt-in gate, no-store, sanitized exceptions. Three tests pending. No public route, persistent DB or verified preview. Next: verify CI, compose HTTP handler with actual session lifecycle integration; resolve preview access before deployment. Milestone 1 remains open.
