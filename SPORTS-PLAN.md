@@ -20,3 +20,6 @@ No upstream requests until all safety prerequisites are verified. Initial scope 
 - Composed internal preview-only connection check with SQL reservation bridge. No HTTP route or live client configured. Private authentication, shared cache, concurrent tests and deployment remain required. No upstream calls.
 
 - Added preview-only read-only database readiness endpoint and Neon driver dependency. Deployment and runtime verification pending. No provider requests.
+
+## 2026-12-07 — connection regression coverage
+- Added offline tests for preview/private gates, strict SQL reservation results, reservation-before-provider ordering and database failure. No real provider calls. Test execution pending; source read-back required. Shared cache, authenticated runtime and verified preview remain open.

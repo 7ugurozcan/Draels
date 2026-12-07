@@ -51,3 +51,6 @@ Do not announce readiness until tests and preview are verified. Record actual co
 
 ## 2026-12-07 — durable quota design
 - Added SPORTS-PLAN.md and proposed transactional PostgreSQL quota schema under docs. Not provisioned, executed or connected; runtime remains fail-closed. No provider requests. Database concurrency and rolling-window policy require validation.
+
+## 2026-12-07 — connection regression coverage
+- Added offline tests for preview/private gates, strict SQL reservation results, reservation-before-provider ordering and database failure. No real provider calls. Test execution pending; source read-back required. Shared cache, authenticated runtime and verified preview remain open.
