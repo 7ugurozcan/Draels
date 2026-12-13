@@ -41,7 +41,7 @@ function runFootballDemo() {
   capture('reconnected', 71000);
   score(4, 5600000, 'finished', { homeScore: 1, awayScore: 0 });
   capture('final', 5600000);
-  return { mode: 'synthetic_offline', frames };
+  return { mode: 'synthetic_offline', matchKey: 'Football|Arsenal|Chelsea', frames };
 }
 
 if (require.main === module) console.log(JSON.stringify(runFootballDemo(), null, 2));

@@ -1,0 +1,125 @@
+{
+  "mode": "synthetic_offline",
+  "matchKey": "Football|Arsenal|Chelsea",
+  "frames": [
+    {
+      "label": "prematch",
+      "at": 58000,
+      "key": "demo:match-001",
+      "phase": "scheduled",
+      "score": [
+        null,
+        null
+      ],
+      "scoreState": "fresh",
+      "oddsState": "fresh",
+      "lineup": {
+        "home": "confirmed",
+        "away": "projected"
+      },
+      "homeWin": 2.05
+    },
+    {
+      "label": "kickoff_waiting_for_live_prices",
+      "at": 60000,
+      "key": "demo:match-001",
+      "phase": "live",
+      "score": [
+        0,
+        0
+      ],
+      "scoreState": "fresh",
+      "oddsState": "awaiting_context",
+      "lineup": {
+        "home": "confirmed",
+        "away": "pending"
+      },
+      "homeWin": null
+    },
+    {
+      "label": "live",
+      "at": 61000,
+      "key": "demo:match-001",
+      "phase": "live",
+      "score": [
+        0,
+        0
+      ],
+      "scoreState": "fresh",
+      "oddsState": "fresh",
+      "lineup": {
+        "home": "confirmed",
+        "away": "confirmed"
+      },
+      "homeWin": 2.1
+    },
+    {
+      "label": "goal_suspended",
+      "at": 64000,
+      "key": "demo:match-001",
+      "phase": "live",
+      "score": [
+        1,
+        0
+      ],
+      "scoreState": "fresh",
+      "oddsState": "suspended",
+      "lineup": {
+        "home": "confirmed",
+        "away": "confirmed"
+      },
+      "homeWin": null
+    },
+    {
+      "label": "outage",
+      "at": 70000,
+      "key": "demo:match-001",
+      "phase": "live",
+      "score": [
+        1,
+        0
+      ],
+      "scoreState": "fresh",
+      "oddsState": "stale",
+      "lineup": {
+        "home": "confirmed",
+        "away": "confirmed"
+      },
+      "homeWin": null
+    },
+    {
+      "label": "reconnected",
+      "at": 71000,
+      "key": "demo:match-001",
+      "phase": "live",
+      "score": [
+        1,
+        0
+      ],
+      "scoreState": "fresh",
+      "oddsState": "fresh",
+      "lineup": {
+        "home": "confirmed",
+        "away": "confirmed"
+      },
+      "homeWin": 1.71
+    },
+    {
+      "label": "final",
+      "at": 5600000,
+      "key": "demo:match-001",
+      "phase": "finished",
+      "score": [
+        1,
+        0
+      ],
+      "scoreState": "fresh",
+      "oddsState": "closed",
+      "lineup": {
+        "home": "stale_confirmed",
+        "away": "stale_confirmed"
+      },
+      "homeWin": null
+    }
+  ]
+}

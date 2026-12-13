@@ -20,5 +20,54 @@ document.querySelectorAll('#feed .post').forEach((post,i)=>{
 document.querySelector('#profile-close').addEventListener('click',()=>profileDialog.close());
 
 const matchDialog=document.querySelector('#match-dialog');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-match]');if(!b)return;const m=matches[Number(b.dataset.match)];if(!m)return;document.querySelector('#match-title').textContent=m[1]+' vs '+m[2];document.querySelector('#match-meta').textContent=m[0]+' · '+m[4]+' · Demo';document.querySelector('#match-score').textContent=m[3];const chart=document.querySelector('#detail-chart');chart.replaceChildren();for(let i=0;i<2;i++){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',momentum(m,i));path.setAttribute('stroke',m[5+i]);path.setAttribute('stroke-width','3');path.setAttribute('fill','none');chart.append(path);}matchDialog.showModal();});
+const replayMatchKey='Football|Arsenal|Chelsea';
+const replayPhases=new Map([['scheduled','Scheduled'],['live','Live simulation'],['finished','Full time']]);
+const replayOdds=new Map([['awaiting_context','Waiting for live odds'],['suspended','Odds suspended'],['stale','Feed interrupted; odds hidden'],['closed','Odds closed']]);
+const replayLineups=new Map([['confirmed','Confirmed'],['projected','Projected'],['pending','Pending'],['stale_confirmed','Last confirmed']]);
+let replayRun=null;
+function stopMatchReplay(){
+  if(replayRun){clearTimeout(replayRun.timer);replayRun=null;}
+}
+function validReplayFrame(frame){
+  if(!replayPhases.has(frame?.phase)||!Array.isArray(frame.score)||frame.score.length!==2||
+    !frame.score.every(value=>value===null||(Number.isSafeInteger(value)&&value>=0))||
+    !replayLineups.has(frame.lineup?.home)||!replayLineups.has(frame.lineup?.away))return false;
+  if(frame.phase==='scheduled'?!frame.score.every(value=>value===null):frame.score.some(value=>value===null))return false;
+  if(frame.phase==='finished'&&frame.oddsState!=='closed')return false;
+  return frame.oddsState==='fresh'
+    ? Number.isFinite(frame.homeWin)&&frame.homeWin>1
+    : replayOdds.has(frame.oddsState)&&frame.homeWin===null;
+}
+async function startMatchReplay(match){
+  if(key(match)!==replayMatchKey||new URLSearchParams(location.search).get('sportsReplay')!=='1')return;
+  const run={timer:null};replayRun=run;
+  const meta=document.querySelector('#match-meta');
+  const score=document.querySelector('#match-score');
+  meta.textContent='Football · Demo replay · Loading';
+  score.textContent='–';
+  try{
+    const response=await fetch('./sports-replay-demo.json');
+    if(!response.ok)throw new Error('Missing demo replay');
+    const replay=await response.json();
+    if(replayRun!==run||!matchDialog.open)return;
+    if(replay?.mode!=='synthetic_offline'||replay.matchKey!==replayMatchKey||
+       !Array.isArray(replay.frames)||replay.frames.length<1||replay.frames.length>20||
+       !replay.frames.every(validReplayFrame))throw new Error('Invalid demo replay');
+    let cursor=0;
+    const render=()=>{
+      if(replayRun!==run||!matchDialog.open)return;
+      const frame=replay.frames[cursor++];
+      const odds=frame.oddsState==='fresh'?'Example home odds '+frame.homeWin.toFixed(2):replayOdds.get(frame.oddsState);
+      score.textContent=frame.score[0]===null?'–':frame.score.join(' : ');
+      meta.textContent=['Football','Demo replay',replayPhases.get(frame.phase),odds,
+        'XI: '+replayLineups.get(frame.lineup.home)+' / '+replayLineups.get(frame.lineup.away)].join(' · ');
+      if(cursor<replay.frames.length)run.timer=setTimeout(render,2200);
+    };
+    render();
+  }catch{
+    if(replayRun===run&&matchDialog.open)meta.textContent='Football · Demo replay unavailable';
+  }
+}
+matchDialog.addEventListener('close',()=>{if(!matchDialog.open)stopMatchReplay();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-match]');if(!b)return;const m=matches[Number(b.dataset.match)];if(!m)return;stopMatchReplay();document.querySelector('#match-title').textContent=m[1]+' vs '+m[2];document.querySelector('#match-meta').textContent=m[0]+' · '+m[4]+' · Demo';document.querySelector('#match-score').textContent=m[3];const chart=document.querySelector('#detail-chart');chart.replaceChildren();for(let i=0;i<2;i++){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',momentum(m,i));path.setAttribute('stroke',m[5+i]);path.setAttribute('stroke-width','3');path.setAttribute('fill','none');chart.append(path);}matchDialog.showModal();void startMatchReplay(m);});
 document.querySelector('#match-close').addEventListener('click',()=>matchDialog.close());
