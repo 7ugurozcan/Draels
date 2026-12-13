@@ -1,0 +1,5 @@
+# Programme cards: verified identity before rendering
+
+Run `node scripts/replay-programme.js` for synthetic card data with two calendar days, live, completed and postponed examples. Both score/state and catalogue are keyed using the exact source + fixture identity. Unknown metadata is surfaced separately, not filled by guessing team names. No fuzzy join, unexplained sport swaps or competition reassignment is permitted. Team/competition labels can be corrected at the next revision; a changed identity needs a deliberate operator-level resolution outside this layer.
+
+Competition filters use normalized sport + provider + competition keys so a provider's overlapping identifiers cannot merge competitions across sports. Facet counts describe only the filtered, visible projection, including results and notices. Once hooked to the existing renderer, treat names as text, not markup, retain null scores, and map timestamps to Istanbul display. This read model does not claim an odds feed, does not render a production view and does not replace the existing match Preview. Next: read this synthetic projection from an opt-in programme view using the existing card layout.
