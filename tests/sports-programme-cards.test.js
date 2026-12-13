@@ -69,7 +69,7 @@ test('offline programme fixture has a representative card for each visible state
   const {demoProgramme}=require('../scripts/replay-programme.js');
   const demo=demoProgramme();
   assert.equal(demo.mode,'synthetic_offline');
-  assert.deepEqual(demo.programme.map(day=>day.cards.length),[1,1]);
+  assert.deepEqual(demo.programme.map(day=>day.cards.length),[1,1,0,1]);
   assert.equal(demo.live[0].sport,'basketball');
   assert.deepEqual(demo.results[0].score,[2,1]);
   assert.equal(demo.notices[0].state,'postponed');

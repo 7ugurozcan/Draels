@@ -1,0 +1,187 @@
+{
+  "mode": "synthetic_offline",
+  "timezone": "Europe/Istanbul",
+  "today": "2026-12-14",
+  "programme": [
+    {
+      "date": "2026-12-14",
+      "cards": [
+        {
+          "key": "demo:1",
+          "startTime": 1797242400000,
+          "state": "scheduled",
+          "sport": "football",
+          "competition": {
+            "key": "football:demo:north",
+            "name": "Demo Northern League"
+          },
+          "home": {
+            "key": "demo:1-h",
+            "name": "North City"
+          },
+          "away": {
+            "key": "demo:1-a",
+            "name": "River A"
+          },
+          "score": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-15",
+      "cards": [
+        {
+          "key": "demo:2",
+          "startTime": 1797328800000,
+          "state": "scheduled",
+          "sport": "football",
+          "competition": {
+            "key": "football:demo:north",
+            "name": "Demo Northern League"
+          },
+          "home": {
+            "key": "demo:2-h",
+            "name": "River B"
+          },
+          "away": {
+            "key": "demo:2-a",
+            "name": "East Town"
+          },
+          "score": null
+        }
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "cards": []
+    },
+    {
+      "date": "2026-12-17",
+      "cards": [
+        {
+          "key": "demo:6",
+          "startTime": 1797498000000,
+          "state": "scheduled",
+          "sport": "football",
+          "competition": {
+            "key": "football:demo:cup",
+            "name": "Demo Cup"
+          },
+          "home": {
+            "key": "demo:6-h",
+            "name": "Lakeside FC"
+          },
+          "away": {
+            "key": "demo:6-a",
+            "name": "Valley Athletic"
+          },
+          "score": null
+        }
+      ]
+    }
+  ],
+  "live": [
+    {
+      "key": "demo:3",
+      "startTime": 1797237600000,
+      "state": "live",
+      "sport": "basketball",
+      "competition": {
+        "key": "basketball:demo:court",
+        "name": "Demo Court League"
+      },
+      "home": {
+        "key": "demo:3-h",
+        "name": "Forest Hoops"
+      },
+      "away": {
+        "key": "demo:3-a",
+        "name": "East Hoops"
+      },
+      "score": [
+        42,
+        38
+      ]
+    }
+  ],
+  "results": [
+    {
+      "key": "demo:4",
+      "startTime": 1797226800000,
+      "state": "finished",
+      "sport": "football",
+      "competition": {
+        "key": "football:demo:cup",
+        "name": "Demo Cup"
+      },
+      "home": {
+        "key": "demo:4-h",
+        "name": "Hill United"
+      },
+      "away": {
+        "key": "demo:4-a",
+        "name": "River City"
+      },
+      "score": [
+        2,
+        1
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "key": "demo:5",
+      "startTime": 1797246000000,
+      "state": "postponed",
+      "sport": "football",
+      "competition": {
+        "key": "football:demo:cup",
+        "name": "Demo Cup"
+      },
+      "home": {
+        "key": "demo:5-h",
+        "name": "Old City"
+      },
+      "away": {
+        "key": "demo:5-a",
+        "name": "Mountain FC"
+      },
+      "score": null
+    }
+  ],
+  "awaitingUpdate": [],
+  "withoutMetadata": [],
+  "facets": {
+    "sports": [
+      {
+        "key": "football",
+        "count": 5
+      },
+      {
+        "key": "basketball",
+        "count": 1
+      }
+    ],
+    "competitions": [
+      {
+        "key": "football:demo:north",
+        "sport": "football",
+        "name": "Demo Northern League",
+        "count": 2
+      },
+      {
+        "key": "football:demo:cup",
+        "sport": "football",
+        "name": "Demo Cup",
+        "count": 3
+      },
+      {
+        "key": "basketball:demo:court",
+        "sport": "basketball",
+        "name": "Demo Court League",
+        "count": 1
+      }
+    ]
+  },
+  "snapshotAt": 1797238800000
+}
