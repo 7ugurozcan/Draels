@@ -11,18 +11,25 @@ function runFootballDemo() {
   const market = (revision, observedAt, status, decimal, phase = 'live') =>
     replay.ingest({ ...event, channel: 'odds', revision, observedAt, phase, status,
       prices: status === 'open' ? [{ id: 'home-win', decimal }] : [] }, observedAt);
+  const demoStarters = Array.from({ length: 11 }, (_, i) => ({ id: 'demo-' + i, name: 'Demo ' + (i + 1) }));
+  const lineup = (channel, revision, observedAt, status) =>
+    replay.ingest({ ...event, channel, revision, observedAt, status, startsAt, starters: demoStarters }, observedAt);
   const frames = [];
   const capture = (label, at) => {
     const { fixture, streams } = replay.snapshot(key, at);
     frames.push({ label, at, key, phase: fixture.phase, score: [fixture.homeScore, fixture.awayScore],
       scoreState: streams.score.state, oddsState: streams.odds.state,
+      lineup: { home: streams.homeLineup.state, away: streams.awayLineup.state },
       homeWin: streams.odds.data?.prices[0]?.decimal ?? null });
   };
   score(1, 57000, 'scheduled');
   market(1, 58000, 'open', 2.05, 'scheduled');
+  lineup('homeLineup', 1, 58000, 'confirmed');
+  lineup('awayLineup', 1, 58000, 'projected');
   capture('prematch', 58000);
   score(2, 60000, 'live', { homeScore: 0, awayScore: 0, minute: 0 });
   capture('kickoff_waiting_for_live_prices', 60000);
+  lineup('awayLineup', 2, 60900, 'confirmed');
   market(2, 61000, 'open', 2.10);
   capture('live', 61000);
   market(3, 63000, 'suspended');
