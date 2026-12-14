@@ -10,7 +10,7 @@ function record(input={}){return {source:'demo',eventId:'cup-1',revision:1,obser
 test('regulation classifications exclude extra time and the shootout',()=>{
  const ledger=createFootballResultLedger();
  ledger.ingest(record({halfTime:[1,1],extraTimeTotal:[2,2],shootout:[4,3]}));
- assert.deepEqual(ledger.summary(key),{state:'official',revision:1,outcome:'draw',
+ assert.deepEqual(ledger.summary(key),{state:'official',revision:1,regulationScore:[1,1],outcome:'draw',
   totalGoals:2,overTwoAndHalf:false,bothTeamsScored:true});
 });
 test('known zero is a score, not missing; partial or live scores are never official',()=>{

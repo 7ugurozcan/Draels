@@ -11,6 +11,13 @@ const states=new Map([
   ['scheduled','Scheduled'],['live','Simulated live'],['finished','Full time'],['postponed','Postponed'],
   ['cancelled','Cancelled'],['abandoned','Abandoned'],['awaiting_update','Awaiting status']
 ]);
+const resultLabels=new Map([
+  ['official','Final score · 90 min'],['corrected','Corrected score · 90 min'],
+  ['pending','Result awaiting confirmation'],['withdrawn','Result withdrawn'],
+  ['conflict','Result under review'],['missing','Result unavailable'],
+  ['missing_regulation','90-minute score unavailable'],['unavailable','Result unavailable']
+]);
+const confirmed=new Set(['official','corrected']);
 const dateKey=/^\d{4}-\d{2}-\d{2}$/;
 const identifier=/^[a-z][a-z0-9-]{0,31}:[A-Za-z0-9_-]{1,96}$/;
 const format=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
@@ -33,11 +40,25 @@ export function mapProgramme(replay, requestedView) {
         (x.score!==null&&!['live','finished'].includes(x.state)))throw new Error('Invalid programme card');
       seen.add(x.key);
       const status=states.get(x.state);
-      const statusText=x.state==='scheduled'?status+' '+format.format(x.startTime)+' TRT':status;
+      let statusText=x.state==='scheduled'?status+' '+format.format(x.startTime)+' TRT':status;
+      let score=x.score;
+      let detail=null;
+      if(x.state==='finished'&&x.sport==='football'){
+        const result=x.result;
+        statusText=resultLabels.get(result?.state)??'Result unavailable';
+        score=null;
+        if(confirmed.has(result?.state)){
+          const pair=result.regulationScore;
+          if(pair===null||!validScore(pair)||!validScore(x.score)||JSON.stringify(pair)!==JSON.stringify(x.score))
+            throw new Error('Invalid final score');
+          score=pair;
+          detail='90-minute total goals: '+(pair[0]+pair[1]);
+        }
+      }
       matches.push([
-        labels.get(x.sport),x.home.name,x.away.name,x.score?.join(' : ')??'–',
+        labels.get(x.sport),x.home.name,x.away.name,score?.join(' : ')??'–',
         x.competition.name+' · '+statusText,'#f36b76','#7e9dff',
-        Object.freeze({key:x.key,league:x.competition.name,label:statusText})
+        Object.freeze({key:x.key,league:x.competition.name,label:statusText,detail})
       ]);
       groups.get(group).push(x.key);
     }

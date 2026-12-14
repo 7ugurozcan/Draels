@@ -125,7 +125,109 @@
       "score": [
         2,
         1
-      ]
+      ],
+      "result": {
+        "state": "official",
+        "regulationScore": [
+          2,
+          1
+        ],
+        "outcome": "home",
+        "totalGoals": 3,
+        "overTwoAndHalf": true,
+        "bothTeamsScored": true,
+        "revision": 1
+      }
+    },
+    {
+      "key": "demo:7",
+      "startTime": 1797225800000,
+      "state": "finished",
+      "sport": "football",
+      "competition": {
+        "key": "football:demo:cup",
+        "name": "Demo Cup"
+      },
+      "home": {
+        "key": "demo:7-h",
+        "name": "Atlas FC"
+      },
+      "away": {
+        "key": "demo:7-a",
+        "name": "Union Town"
+      },
+      "score": [
+        1,
+        1
+      ],
+      "result": {
+        "state": "corrected",
+        "regulationScore": [
+          1,
+          1
+        ],
+        "outcome": "draw",
+        "totalGoals": 2,
+        "overTwoAndHalf": false,
+        "bothTeamsScored": true,
+        "revision": 2
+      }
+    },
+    {
+      "key": "demo:8",
+      "startTime": 1797224800000,
+      "state": "finished",
+      "sport": "football",
+      "competition": {
+        "key": "football:demo:cup",
+        "name": "Demo Cup"
+      },
+      "home": {
+        "key": "demo:8-h",
+        "name": "Harbour City"
+      },
+      "away": {
+        "key": "demo:8-a",
+        "name": "Birch FC"
+      },
+      "score": null,
+      "result": {
+        "state": "pending",
+        "regulationScore": null,
+        "outcome": null,
+        "totalGoals": null,
+        "overTwoAndHalf": null,
+        "bothTeamsScored": null,
+        "revision": 1
+      }
+    },
+    {
+      "key": "demo:9",
+      "startTime": 1797223800000,
+      "state": "finished",
+      "sport": "football",
+      "competition": {
+        "key": "football:demo:cup",
+        "name": "Demo Cup"
+      },
+      "home": {
+        "key": "demo:9-h",
+        "name": "Central Club"
+      },
+      "away": {
+        "key": "demo:9-a",
+        "name": "Meadow FC"
+      },
+      "score": null,
+      "result": {
+        "state": "withdrawn",
+        "regulationScore": null,
+        "outcome": null,
+        "totalGoals": null,
+        "overTwoAndHalf": null,
+        "bothTeamsScored": null,
+        "revision": 2
+      }
     }
   ],
   "notices": [
@@ -155,7 +257,7 @@
     "sports": [
       {
         "key": "football",
-        "count": 5
+        "count": 8
       },
       {
         "key": "basketball",
@@ -173,7 +275,7 @@
         "key": "football:demo:cup",
         "sport": "football",
         "name": "Demo Cup",
-        "count": 3
+        "count": 6
       },
       {
         "key": "basketball:demo:court",
