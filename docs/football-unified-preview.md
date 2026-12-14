@@ -21,3 +21,11 @@ Use **Önceki aşama** and **Sonraki aşama** to choose a shared snapshot withou
 waiting for a timer. Switching sections keeps the phase and score. History
 sections load their independent pre-match snapshots without restarting
 the fixture. The old URLs remain supported. No changes to default design.
+
+### Direct links
+Add `&start=pre` to open the scheduled view with Özet selected, or
+`&start=live` for the in-play view with Olaylar selected. Both links use
+the same synthetic fixture at different phases. Optional `&tab=lineup`
+(or any known section ID) selects another initial section. Invalid start
+values do not open anything. Opening from a card still starts at the
+default pre-match view; the direct entries do not change the homepage.

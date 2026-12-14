@@ -151,7 +151,7 @@ function removeMatchPreviewNav(){
   for(const [node,display] of matchPreviewNav.momentum)node.style.display=display;
   matchPreviewNav=null;
 }
-function openMatchPreviewNav(match){
+function openMatchPreviewNav(match,entry=null){
   if(programmeQuery.get('sportsMatch')!=='1'||key(match)!==replayMatchKey)return false;
   const controls=document.createElement('div');
   controls.className='tools';
@@ -164,7 +164,7 @@ function openMatchPreviewNav(match){
   for(const [node] of momentum)node.style.display='none';
   const buttons=new Map();
   const nav={controls,momentum};
-  if(programmeQuery.get('flow')==='unified')nav.flow=createSharedMatchFlow(match,nav);
+  if(programmeQuery.get('flow')==='unified')nav.flow=createSharedMatchFlow(match,nav,entry?.stage);
   const select=section=>{
     if(!matchDialog.open||matchPreviewNav!==nav)return;
     stopMatchReplay();
@@ -192,7 +192,7 @@ function openMatchPreviewNav(match){
   timelineNote.before(controls);
   if(nav.flow)timelineNote.before(nav.flow.controls);
   matchPreviewNav=nav;
-  select('overview');
+  select(entry?.section??'overview');
   return true;
 }
 const lineupLabels=new Map([['confirmed','Kesinleşti'],['projected','Tahmini'],
@@ -258,7 +258,7 @@ function validSharedFlow(bundle,match){
     (f.timeline?.events===null||Array.isArray(f.timeline?.events)&&f.timeline.events.every(e=>e&&timelineKinds.has(e.kind)))&&
     f.stats&&(f.stats.match===null||Array.isArray(f.stats.match)));
 }
-function createSharedMatchFlow(match,nav){
+function createSharedMatchFlow(match,nav,startStage='pre_match'){
   const controls=document.createElement('div');
   controls.className='tools';
   controls.lang='tr';
@@ -344,6 +344,7 @@ function createSharedMatchFlow(match,nav){
     }).then(bundle=>{
       if(!validSharedFlow(bundle,match))throw new Error('Invalid flow');
       frames=bundle.frames;
+      index=Math.max(0,frames.findIndex(f=>f.id===startStage));
     }).catch(()=>{error=true;}).then(render);
   }
   return {controls,select};
@@ -431,9 +432,53 @@ async function startMatchReplay(match,section=null){
     }
   }
 }
-matchDialog.addEventListener('close',()=>{if(!matchDialog.open){stopMatchReplay();removeMatchPreviewNav();}});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-match]');if(!b)return;const m=matches[Number(b.dataset.match)];if(!m)return;stopMatchReplay();removeMatchPreviewNav();timelineNote.textContent=timelineDefaultText;document.querySelector('#match-title').textContent=m[1]+' vs '+m[2];document.querySelector('#match-meta').textContent=[m[0],m[4],m[7]?.detail,'Demo'].filter(Boolean).join(' · ');document.querySelector('#match-score').textContent=m[3];const chart=document.querySelector('#detail-chart');chart.replaceChildren();chart.setAttribute('aria-label',m[7]?'Momentum not available':'Illustrative match momentum');for(let i=0;!m[7]&&i<2;i++){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',momentum(m,i));path.setAttribute('stroke',m[5+i]);path.setAttribute('stroke-width','3');path.setAttribute('fill','none');chart.append(path);}matchDialog.showModal();if(!openMatchPreviewNav(m))void startMatchReplay(m);});
+let matchEntryFocus=null;
+matchDialog.addEventListener('close',()=>{
+  if(matchDialog.open)return;
+  stopMatchReplay();
+  removeMatchPreviewNav();
+  matchEntryFocus?.focus?.();
+  matchEntryFocus=null;
+});
+function showMatchDetails(match,entry=null){
+  stopMatchReplay();
+  removeMatchPreviewNav();
+  timelineNote.textContent=timelineDefaultText;
+  document.querySelector('#match-title').textContent=match[1]+' vs '+match[2];
+  document.querySelector('#match-meta').textContent=[match[0],match[4],match[7]?.detail,'Demo'].filter(Boolean).join(' · ');
+  document.querySelector('#match-score').textContent=match[3];
+  const chart=document.querySelector('#detail-chart');
+  chart.replaceChildren();
+  chart.setAttribute('aria-label',match[7]?'Momentum not available':'Illustrative match momentum');
+  for(let i=0;!match[7]&&i<2;i++){
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',momentum(match,i));
+    path.setAttribute('stroke',match[5+i]);
+    path.setAttribute('stroke-width','3');
+    path.setAttribute('fill','none');
+    chart.append(path);
+  }
+  if(!matchDialog.open)matchDialog.showModal();
+  if(!openMatchPreviewNav(match,entry))void startMatchReplay(match);
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-match]');
+  const match=b&&matches[Number(b.dataset.match)];
+  if(match)showMatchDetails(match);
+});
 document.querySelector('#match-close').addEventListener('click',()=>matchDialog.close());
+
+function openLinkedMatch(){
+  if(programmeMode||programmeQuery.get('sportsMatch')!=='1'||programmeQuery.get('flow')!=='unified')return;
+  const start=programmeQuery.get('start');
+  if(start!=='pre'&&start!=='live')return;
+  const index=matches.findIndex(m=>key(m)===replayMatchKey);
+  if(index<0)return;
+  const tab=programmeQuery.get('tab');
+  const section=matchPreviewSections.some(([id])=>id===tab)?tab:start==='live'?'timeline':'overview';
+  matchEntryFocus=document.querySelector('[data-match="'+index+'"]');
+  showMatchDetails(matches[index],{stage:start==='live'?'live':'pre_match',section});
+}
 
 async function startProgrammePreview(){
   if(!programmeMode)return;
@@ -451,3 +496,4 @@ async function startProgrammePreview(){
   }
 }
 void startProgrammePreview();
+openLinkedMatch();

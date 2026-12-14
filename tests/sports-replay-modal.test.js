@@ -246,3 +246,27 @@ test('shared match flow does not reset score on section changes and follows the 
   ui.node('#match-dialog').close();
   assert.equal(controls.removed,true);
 });
+
+test('direct links open the requested demo phase and approved section only',async()=>{
+  const data=require('../sports-unified-demo.json');
+  const prefix='?sportsMatch=1&flow=unified';
+  const load=async()=>({ok:true,json:async()=>data});
+  for(const [query,metadata,score,tab] of [['&start=pre',/Maç öncesi/,'–',0],
+    ['&start=live',/Canlı örnek.*10′/,'0 : 0',3],
+    ['&start=pre&tab=lineup',/Maç öncesi/,'–',2],
+    ['&start=live&tab=invalid',/Canlı örnek/,'0 : 0',3]]){
+    const ui=boot(prefix+query,load,'./sports-unified-demo.json');
+    await flushed();
+    assert.equal(ui.node('#match-dialog').open,true);
+    assert.match(ui.node('#match-meta').textContent,metadata);
+    assert.equal(ui.node('#match-score').textContent,score);
+    assert.equal(ui.node('#match-dialog p.muted').beforeNodes[0].children[tab].attrs['aria-pressed'],'true');
+    ui.node('#match-dialog').close();
+    assert.equal(ui.node('#match-dialog').open,false);
+  }
+  for(const query of ['?start=live',prefix+'&start=unknown',prefix]){
+    const ui=boot(query,load,'./sports-unified-demo.json');
+    assert.equal(ui.node('#match-dialog').open,false);
+    assert.equal(ui.fetches(),0);
+  }
+});
