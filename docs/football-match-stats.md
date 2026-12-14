@@ -1,0 +1,5 @@
+# Football statistics with explicit scope and coverage
+
+The `footballStats` replay lane records match, first half, second half and extra-time snapshots as distinct scopes. If one team is absent, existing values remain visible for the other team with nulls, and a true zero remains zero. Shots on target cannot exceed total shots, and completed passes cannot exceed attempted passes. Possession is not reconstructed for an absent opponent; reported pairs tolerate one point of rounding. Passing accuracy is only derived from known counts and nonzero attempts. Do not add match and extra-time metrics or assume a supplier's undefined match scope; the future adapter must verify scope semantics.
+
+Live stale values are suppressed and a finished match may show last known data explicitly as stale. A revision conflict pauses the lane, and changing kickoff invalidates older snapshots. The generic multi-sport stats lane remains unchanged. Run `node scripts/replay-football-stats.js` and `npm test`. No publisher, real source, current Vercel UI or production configuration changed. Next: test the same demo statistics in the existing match detail UI.
