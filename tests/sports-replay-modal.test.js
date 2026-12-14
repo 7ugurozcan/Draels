@@ -100,3 +100,22 @@ test('same match modal displays VAR then hides stale events, and resets its orig
   ui.node('#match-dialog').close();ui.click(1);
   assert.equal(caption.textContent,'Illustrative score and status, not a live feed.');
 });
+
+test('stats replay keeps missing and zero distinct, and suppresses stale observations',async()=>{
+  const data=require('../sports-statistics-demo.json');
+  const {demoFootballStats}=require('../scripts/replay-football-stats.js');
+  assert.deepEqual(data,demoFootballStats());
+  const ui=boot('?sportsStats=1',async()=>({ok:true,json:async()=>data}),'./sports-statistics-demo.json');
+  const note=ui.node('#match-dialog p.muted');
+  ui.click(0);await flushed();
+  assert.match(note.textContent,/not available yet/);
+  ui.tick();assert.match(note.textContent,/On target 1 : –/);
+  ui.tick();assert.match(note.textContent,/old values hidden/);
+  ui.tick();assert.match(note.textContent,/On target 1 : 0/);
+  assert.equal(ui.node('#match-score').textContent,'0 : 0');
+  const half=boot('?sportsStats=1&statsPeriod=firstHalf',async()=>({ok:true,json:async()=>data}),'./sports-statistics-demo.json');
+  half.click(0);await flushed();half.tick();
+  assert.match(half.node('#match-meta').textContent,/First half/);
+  assert.match(half.node('#match-dialog p.muted').textContent,/Shots 2 : 0/);
+  assert.doesNotMatch(half.node('#match-dialog p.muted').textContent,/On target/);
+});

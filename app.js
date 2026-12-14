@@ -73,26 +73,65 @@ function timelineLine(event){
   return time+timelineKinds.get(event.kind)+decision+people;
 }
 
+const statHeadlines=new Map([
+  ['possessionPct',['Possession','percent']],['shots',['Shots','count']],
+  ['shotsOnTarget',['On target','count']],['passAccuracyPct',['Pass accuracy','percent']]
+]);
+function statsFrameValid(frame){
+  if(!['unavailable','missing','fresh','stale','conflict','awaiting_context'].includes(frame?.state)||
+    !Array.isArray(frame.score)||frame.score.length!==2||
+    !(frame.score.every(n=>n===null)||frame.score.every(n=>Number.isSafeInteger(n)&&n>=0&&n<=999)))return false;
+  return ['match','firstHalf'].every(period=>{
+    const rows=frame[period];
+    if(rows===null)return true;
+    if(frame.state!=='fresh'||!Array.isArray(rows)||rows.length>12)return false;
+    const names=new Set();
+    return rows.every(row=>{
+      if(typeof row?.key!=='string'||names.has(row.key)||!['count','decimal','percent'].includes(row.unit)||
+         (statHeadlines.has(row.key)&&statHeadlines.get(row.key)[1]!==row.unit))return false;
+      names.add(row.key);
+      return [row.home,row.away].every(n=>n===null||(Number.isFinite(n)&&n>=0&&
+        (row.unit!=='count'||Number.isSafeInteger(n))&&(row.unit!=='percent'||n<=100)));
+    });
+  });
+}
+function headlineStats(rows){
+  const value=(n,unit)=>n===null?'–':String(n)+(unit==='percent'?'%':'');
+  return rows?.filter(row=>statHeadlines.has(row.key)).map(row=>
+    statHeadlines.get(row.key)[0]+' '+value(row.home,row.unit)+' : '+value(row.away,row.unit)).join(' · ')||'';
+}
+
 async function startMatchReplay(match){
-  const timeline=programmeQuery.get('sportsTimeline')==='1';
-  if(key(match)!==replayMatchKey||(!timeline&&programmeQuery.get('sportsReplay')!=='1'))return;
+  const stats=programmeQuery.get('sportsStats')==='1';
+  const statsPeriod=programmeQuery.get('statsPeriod')==='firstHalf'?'firstHalf':'match';
+  const timeline=!stats&&programmeQuery.get('sportsTimeline')==='1';
+  if(key(match)!==replayMatchKey||(!stats&&!timeline&&programmeQuery.get('sportsReplay')!=='1'))return;
   const run={timer:null};replayRun=run;
   const meta=document.querySelector('#match-meta');
   const score=document.querySelector('#match-score');
   meta.textContent='Football · Demo replay · Loading';
   score.textContent='–';
   try{
-    const response=await fetch(timeline?'./sports-timeline-demo.json':'./sports-replay-demo.json');
+    const response=await fetch(stats?'./sports-statistics-demo.json':timeline?'./sports-timeline-demo.json':'./sports-replay-demo.json');
     if(!response.ok)throw new Error('Missing demo replay');
     const replay=await response.json();
     if(replayRun!==run||!matchDialog.open)return;
     if(replay?.mode!=='synthetic_offline'||replay.matchKey!==replayMatchKey||
        !Array.isArray(replay.frames)||replay.frames.length<1||replay.frames.length>20||
-       !replay.frames.every(timeline?timelineFrameValid:validReplayFrame))throw new Error('Invalid demo replay');
+       !replay.frames.every(stats?statsFrameValid:timeline?timelineFrameValid:validReplayFrame))throw new Error('Invalid demo replay');
     let cursor=0;
     const render=()=>{
       if(replayRun!==run||!matchDialog.open)return;
       const frame=replay.frames[cursor++];
+      if(stats){
+        score.textContent=frame.score[0]===null?'–':frame.score.join(' : ');
+        meta.textContent='Football · Demo statistics · '+(statsPeriod==='firstHalf'?'First half':'Whole match');
+        const statText=headlineStats(frame[statsPeriod]);
+        timelineNote.textContent=frame.state==='stale'?'Statistics feed interrupted; old values hidden.':
+          statText?statText+' · Home : away · – means not reported.':'Statistics not available yet.';
+        if(cursor<replay.frames.length)run.timer=setTimeout(render,2200);
+        return;
+      }
       if(timeline){
         score.textContent=frame.score.join(' : ');
         meta.textContent='Football · Demo timeline · '+(frame.state==='stale'?'Event feed interrupted':'Simulated live');
