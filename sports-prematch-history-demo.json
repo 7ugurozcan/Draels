@@ -1,0 +1,203 @@
+{
+  "form": {
+    "mode": "synthetic_offline",
+    "matchKey": "Football|Barcelona|Madrid",
+    "canonicalKey": "demo:prematch-clasico",
+    "form": {
+      "key": "demo:prematch-clasico",
+      "cutoff": 1797267600000,
+      "limit": 5,
+      "sameCompetition": false,
+      "home": {
+        "team": {
+          "key": "demo:barcelona",
+          "name": "Barcelona"
+        },
+        "rows": [
+          {
+            "key": "demo:iberian-3",
+            "startsAt": 1796666400000,
+            "venue": "home",
+            "opponent": {
+              "key": "demo:coast",
+              "name": "Coast City"
+            },
+            "score": [
+              1,
+              1
+            ],
+            "outcome": "draw",
+            "resultRevision": 1
+          },
+          {
+            "key": "demo:iberian-1",
+            "startsAt": 1796061600000,
+            "venue": "home",
+            "opponent": {
+              "key": "demo:madrid",
+              "name": "Madrid"
+            },
+            "score": [
+              2,
+              1
+            ],
+            "outcome": "win",
+            "resultRevision": 1
+          }
+        ],
+        "wins": 1,
+        "draws": 1,
+        "losses": 0,
+        "unconfirmed": 0
+      },
+      "away": {
+        "team": {
+          "key": "demo:madrid",
+          "name": "Madrid"
+        },
+        "rows": [
+          {
+            "key": "demo:iberian-4",
+            "startsAt": 1796666400000,
+            "venue": "home",
+            "opponent": {
+              "key": "demo:valley",
+              "name": "Valley Town"
+            },
+            "score": [
+              3,
+              0
+            ],
+            "outcome": "win",
+            "resultRevision": 1
+          },
+          {
+            "key": "demo:iberian-1",
+            "startsAt": 1796061600000,
+            "venue": "away",
+            "opponent": {
+              "key": "demo:barcelona",
+              "name": "Barcelona"
+            },
+            "score": [
+              1,
+              2
+            ],
+            "outcome": "loss",
+            "resultRevision": 1
+          }
+        ],
+        "wins": 1,
+        "draws": 0,
+        "losses": 1,
+        "unconfirmed": 0
+      },
+      "headToHead": {
+        "perspective": "current_home_team",
+        "rows": [
+          {
+            "key": "demo:iberian-1",
+            "startsAt": 1796061600000,
+            "venue": "home",
+            "opponent": {
+              "key": "demo:madrid",
+              "name": "Madrid"
+            },
+            "score": [
+              2,
+              1
+            ],
+            "outcome": "win",
+            "resultRevision": 1
+          }
+        ],
+        "wins": 1,
+        "draws": 0,
+        "losses": 0,
+        "unconfirmed": 0
+      }
+    }
+  },
+  "standings": {
+    "mode": "synthetic_offline",
+    "matchKey": "Football|Barcelona|Madrid",
+    "canonicalKey": "demo:prematch-clasico",
+    "scope": {
+      "source": "demo",
+      "competitionId": "demo-iberian-league",
+      "seasonId": "2026-27",
+      "stageId": "regular"
+    },
+    "sides": [
+      {
+        "key": "demo:barcelona",
+        "name": "Barcelona"
+      },
+      {
+        "key": "demo:madrid",
+        "name": "Madrid"
+      }
+    ],
+    "current": {
+      "state": "complete",
+      "revision": 1,
+      "observedAt": 1797264000000,
+      "rows": [
+        {
+          "teamKey": "demo:barcelona",
+          "name": "Barcelona",
+          "rank": 1,
+          "played": 2,
+          "wins": 1,
+          "draws": 1,
+          "losses": 0,
+          "goalsFor": 3,
+          "goalsAgainst": 2,
+          "points": 4
+        },
+        {
+          "teamKey": "demo:madrid",
+          "name": "Madrid",
+          "rank": 2,
+          "played": 2,
+          "wins": 1,
+          "draws": 0,
+          "losses": 1,
+          "goalsFor": 4,
+          "goalsAgainst": 2,
+          "points": 3
+        },
+        {
+          "teamKey": "demo:coast",
+          "name": "Coast City",
+          "rank": 3,
+          "played": 2,
+          "wins": 0,
+          "draws": 2,
+          "losses": 0,
+          "goalsFor": 1,
+          "goalsAgainst": 1,
+          "points": 2
+        },
+        {
+          "teamKey": "demo:valley",
+          "name": "Valley Town",
+          "rank": 4,
+          "played": 2,
+          "wins": 0,
+          "draws": 1,
+          "losses": 1,
+          "goalsFor": 0,
+          "goalsAgainst": 3,
+          "points": 1
+        }
+      ]
+    },
+    "expired": {
+      "state": "stale",
+      "revision": null,
+      "observedAt": null,
+      "rows": []
+    }
+  }
+}

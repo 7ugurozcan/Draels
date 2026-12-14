@@ -288,11 +288,34 @@ test('the separate scheduled fixture never loads London match data or uses its s
   assert.match(note.afterNode.children[3].textContent,/Madrid · Kesinleşti/);
   assert.equal(ui.node('#match-score').textContent,'–');
   note.beforeNodes[0].children[5].on.get('click')();
-  assert.match(note.textContent,/örnek geçmiş verisi eklenmedi/);
+  await flushed();
+  assert.match(note.textContent,/geçmiş verisi yüklenemedi/);
   assert.equal(ui.fetches(),1);
   const wrong=boot(prefix+'&start=pre',async()=>({ok:true,json:async()=>require('../sports-unified-demo.json')}),url);
   await flushed();
   assert.match(wrong.node('#match-dialog p.muted').textContent,/yüklenemedi/);
   assert.equal(wrong.node('#match-score').textContent,'–');
   assert.equal(boot(prefix+'&start=live').node('#match-dialog').open,false);
+});
+
+test('scheduled derby uses its own archive in both tabs with one read, and rejects crossed fixture history',async()=>{
+  const data=require('../sports-prematch-history-demo.json');
+  assert.deepEqual(data,require('../scripts/replay-football-prematch-history.js').demoPrematchHistory());
+  assert.equal(data.form.form.headToHead.wins,1);
+  assert.deepEqual(data.standings.current.rows.map(r=>r.points),[4,3,2,1]);
+  const path='./sports-prematch-history-demo.json';
+  const setup=(suffix,archive)=>boot('?sportsMatch=1&flow=unified&fixture=clasico&start=pre&tab=form'+suffix,
+    async url=>({ok:true,json:async()=>url===path?archive:require('../sports-prematch-demo.json')}),[path,'./sports-prematch-demo.json']);
+  const ui=setup('',data);await flushed();
+  const note=ui.node('#match-dialog p.muted');
+  assert.match(note.textContent,/Barcelona: 1W 1D 0L.*Madrid: 1W 0D 1L.*H2H/);
+  note.beforeNodes[0].children[6].on.get('click')();await flushed();
+  assert.match(note.textContent,/Demo Iberian League.*Barcelona #1 \(4 pts, 2 played\).*Madrid #2 \(3 pts, 2 played\)/);
+  assert.equal(ui.fetches(),2);
+  assert.equal(ui.node('#match-score').textContent,'–');
+  const stale=setup('&standingsState=expired',data);await flushed();
+  stale.node('#match-dialog p.muted').beforeNodes[0].children[6].on.get('click')();await flushed();
+  assert.match(stale.node('#match-dialog p.muted').textContent,/Positions and points hidden/);
+  const bad=setup('',{...data,form:require('../sports-form-demo.json')});await flushed();
+  assert.match(bad.node('#match-dialog p.muted').textContent,/geçmiş verisi yüklenemedi/);
 });

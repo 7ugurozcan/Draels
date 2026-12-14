@@ -108,7 +108,11 @@ function headlineStats(rows){
 
 function previewFormText(bundle,match){
   const form=bundle?.form;
+  const scheduled=key(match)===scheduledDemoKey;
+  const expected=scheduled?['demo:prematch-clasico','demo:barcelona','demo:madrid']:['demo:today','demo:demo-home','demo:demo-away'];
   if(bundle?.mode!=='synthetic_offline'||bundle.matchKey!==key(match)||
+     (scheduled&&bundle.canonicalKey!==expected[0])||form?.key!==expected[0]||
+     form?.home?.team?.key!==expected[1]||form?.away?.team?.key!==expected[2]||
      form?.home?.team?.name!==match[1]||form?.away?.team?.name!==match[2]||
      form?.headToHead?.perspective!=='current_home_team')throw new Error('Invalid form fixture');
   const summary=group=>{
@@ -123,10 +127,15 @@ function previewFormText(bundle,match){
 }
 function previewStandingsText(bundle,match,expired){
   const {scope,sides}=bundle??{};
+  const scheduled=key(match)===scheduledDemoKey;
+  const [competition,league,home,away]=scheduled?
+    ['demo-iberian-league','Demo Iberian League','demo:barcelona','demo:madrid']:
+    ['demo-league','Demo League','demo:demo-arsenal','demo:demo-chelsea'];
   if(bundle?.mode!=='synthetic_offline'||bundle.matchKey!==key(match)||
-     scope?.source!=='demo'||scope.competitionId!=='demo-league'||scope.seasonId!=='2026-27'||
+     (scheduled&&bundle.canonicalKey!=='demo:prematch-clasico')||
+     scope?.source!=='demo'||scope.competitionId!==competition||scope.seasonId!=='2026-27'||
      scope.stageId!=='regular'||!Array.isArray(sides)||sides.length!==2||
-     sides[0]?.key!=='demo:demo-arsenal'||sides[1]?.key!=='demo:demo-chelsea'||
+     sides[0]?.key!==home||sides[1]?.key!==away||
      sides[0]?.name!==match[1]||sides[1]?.name!==match[2])throw new Error('Invalid standings scope');
   const table=expired?bundle.expired:bundle.current;
   if(!Array.isArray(table?.rows)||table.rows.length>250)throw new Error('Invalid standings rows');
@@ -140,7 +149,7 @@ function previewStandingsText(bundle,match,expired){
        !Number.isSafeInteger(row.played)||row.played<0||!Number.isSafeInteger(row.points))throw new Error('Invalid standings team');
     return side.name+' #'+row.rank+' ('+row.points+' pts, '+row.played+' played)';
   });
-  return 'Demo League · 2026/27 · '+(table.state==='partial'?'Partial table · ':'')+summary.join(' · ');
+  return league+' · 2026/27 · '+(table.state==='partial'?'Partial table · ':'')+summary.join(' · ');
 }
 const matchPreviewSections=[
   ['overview','Özet'],['odds','Oranlar'],['lineup','Kadro'],['timeline','Olaylar'],
@@ -285,15 +294,19 @@ function createSharedMatchFlow(match,nav,startStage='pre_match'){
   const meta=document.querySelector('#match-meta'),score=document.querySelector('#match-score');
   let frames=null,index=0,section='overview',loading=false,error=false;
   const history=new Map();
+  let scheduledHistory=null;
   const active=()=>matchDialog.open&&matchPreviewNav===nav;
   function loadHistory(kind){
     if(history.has(kind))return;
-    if(scheduled){history.set(kind,{text:'Bu maç için örnek geçmiş verisi eklenmedi.'});return;}
     const state={};history.set(kind,state);
-    fetch(kind==='form'?'./sports-form-demo.json':'./sports-standings-demo.json').then(r=>{
-      if(!r.ok)throw new Error('Missing archive');
-      return r.json();
-    }).then(bundle=>{
+    const read=async url=>{
+      const response=await fetch(url);
+      if(!response.ok)throw new Error('Missing archive');
+      return response.json();
+    };
+    const payload=scheduled?(scheduledHistory??=read('./sports-prematch-history-demo.json')).then(bundle=>bundle?.[kind]):
+      read(kind==='form'?'./sports-form-demo.json':'./sports-standings-demo.json');
+    payload.then(bundle=>{
       state.text=kind==='form'?previewFormText(bundle,match):previewStandingsText(bundle,match,programmeQuery.get('standingsState')==='expired');
     }).catch(()=>{state.text='Örnek geçmiş verisi yüklenemedi.';}).then(()=>{
       if(active()&&section===kind)render();

@@ -37,3 +37,10 @@ two scheduled frames and separate player lists. No score, match events,
 in-play stats, standings or form from Arsenal–Chelsea are borrowed. Missing
 archive data is shown explicitly. Standard and legacy views remain intact.
 Regenerate with `node scripts/replay-football-prematch.js > sports-prematch-demo.json`.
+
+The scheduled preview now has its own form, head-to-head and league table
+in `sports-prematch-history-demo.json`. Regenerate with
+`node scripts/replay-football-prematch-history.js`. The table and form use the
+same four illustrative completed matches; the upcoming derby does not count.
+Use `&tab=standings&standingsState=expired` to test suppression of an old table.
+The London archive remains separate and mismatched fixture/team IDs are rejected.
