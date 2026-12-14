@@ -116,32 +116,55 @@ function previewFormText(bundle,match){
   return [match[1]+': '+summary(form.home),match[2]+': '+summary(form.away),
     'H2H ('+match[1]+' perspective): '+summary(form.headToHead)].join(' · ');
 }
+function previewStandingsText(bundle,match,expired){
+  const {scope,sides}=bundle??{};
+  if(bundle?.mode!=='synthetic_offline'||bundle.matchKey!==key(match)||
+     scope?.source!=='demo'||scope.competitionId!=='demo-league'||scope.seasonId!=='2026-27'||
+     scope.stageId!=='regular'||!Array.isArray(sides)||sides.length!==2||
+     sides[0]?.key!=='demo:demo-arsenal'||sides[1]?.key!=='demo:demo-chelsea'||
+     sides[0]?.name!==match[1]||sides[1]?.name!==match[2])throw new Error('Invalid standings scope');
+  const table=expired?bundle.expired:bundle.current;
+  if(!Array.isArray(table?.rows)||table.rows.length>250)throw new Error('Invalid standings rows');
+  if(table.state==='stale')return 'Standings out of date. Positions and points hidden.';
+  if(table.state!=='complete'&&table.state!=='partial')return 'Standings not available.';
+  const summary=sides.map(side=>{
+    const rows=table.rows.filter(row=>row?.teamKey===side.key);
+    if(!rows.length&&table.state==='partial')return side.name+': no position reported';
+    const [row]=rows;
+    if(rows.length!==1||row.name!==side.name||!Number.isSafeInteger(row.rank)||row.rank<1||
+       !Number.isSafeInteger(row.played)||row.played<0||!Number.isSafeInteger(row.points))throw new Error('Invalid standings team');
+    return side.name+' #'+row.rank+' ('+row.points+' pts, '+row.played+' played)';
+  });
+  return 'Demo League · 2026/27 · '+(table.state==='partial'?'Partial table · ':'')+summary.join(' · ');
+}
 async function startMatchReplay(match){
   const stats=programmeQuery.get('sportsStats')==='1';
   const statsPeriod=programmeQuery.get('statsPeriod')==='firstHalf'?'firstHalf':'match';
   const timeline=!stats&&programmeQuery.get('sportsTimeline')==='1';
-  const form=!stats&&!timeline&&programmeQuery.get('sportsForm')==='1';
-  if(key(match)!==replayMatchKey||(!stats&&!timeline&&!form&&programmeQuery.get('sportsReplay')!=='1'))return;
+  const standings=!stats&&!timeline&&programmeQuery.get('sportsStandings')==='1';
+  const form=!stats&&!timeline&&!standings&&programmeQuery.get('sportsForm')==='1';
+  if(key(match)!==replayMatchKey||(!stats&&!timeline&&!form&&!standings&&programmeQuery.get('sportsReplay')!=='1'))return;
   const run={timer:null};replayRun=run;
   const meta=document.querySelector('#match-meta');
   const score=document.querySelector('#match-score');
   meta.textContent='Football · Demo replay · Loading';
   score.textContent='–';
-  if(form){
+  if(form||standings){
+    const label=standings?'Standings':'Form and H2H';
     const chart=document.querySelector('#detail-chart');
     chart.replaceChildren();
-    chart.setAttribute('aria-label','Momentum unavailable in pre-match form demo');
-    meta.textContent='Football · Demo form and H2H · Loading';
+    chart.setAttribute('aria-label','Momentum unavailable in pre-match demo');
+    meta.textContent='Football · Demo '+label+' · Loading';
     timelineNote.textContent='Synthetic pre-match example, not a live feed.';
     try{
-      const response=await fetch('./sports-form-demo.json');
-      if(!response.ok)throw new Error('Missing form fixture');
+      const response=await fetch(standings?'./sports-standings-demo.json':'./sports-form-demo.json');
+      if(!response.ok)throw new Error('Missing demo fixture');
       const bundle=await response.json();
       if(replayRun!==run||!matchDialog.open)return;
-      timelineNote.textContent=previewFormText(bundle,match);
-      meta.textContent='Football · Pre-match demo · Form and H2H';
+      timelineNote.textContent=standings?previewStandingsText(bundle,match,programmeQuery.get('standingsState')==='expired'):previewFormText(bundle,match);
+      meta.textContent='Football · Pre-match demo · '+label;
     }catch{
-      if(replayRun===run&&matchDialog.open)meta.textContent='Football · Demo form unavailable';
+      if(replayRun===run&&matchDialog.open)meta.textContent=standings?'Football · Demo standings unavailable':'Football · Demo form unavailable';
     }
     return;
   }

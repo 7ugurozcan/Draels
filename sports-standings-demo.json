@@ -1,0 +1,81 @@
+{
+  "mode": "synthetic_offline",
+  "matchKey": "Football|Arsenal|Chelsea",
+  "scope": {
+    "source": "demo",
+    "competitionId": "demo-league",
+    "seasonId": "2026-27",
+    "stageId": "regular"
+  },
+  "sides": [
+    {
+      "key": "demo:demo-arsenal",
+      "name": "Arsenal"
+    },
+    {
+      "key": "demo:demo-chelsea",
+      "name": "Chelsea"
+    }
+  ],
+  "current": {
+    "state": "complete",
+    "revision": 1,
+    "observedAt": 1797224400000,
+    "rows": [
+      {
+        "teamKey": "demo:demo-river",
+        "name": "River Town",
+        "rank": 1,
+        "played": 3,
+        "wins": 2,
+        "draws": 1,
+        "losses": 0,
+        "goalsFor": 6,
+        "goalsAgainst": 2,
+        "points": 7
+      },
+      {
+        "teamKey": "demo:demo-arsenal",
+        "name": "Arsenal",
+        "rank": 2,
+        "played": 3,
+        "wins": 1,
+        "draws": 2,
+        "losses": 0,
+        "goalsFor": 4,
+        "goalsAgainst": 3,
+        "points": 5
+      },
+      {
+        "teamKey": "demo:demo-chelsea",
+        "name": "Chelsea",
+        "rank": 3,
+        "played": 3,
+        "wins": 1,
+        "draws": 1,
+        "losses": 1,
+        "goalsFor": 3,
+        "goalsAgainst": 3,
+        "points": 4
+      },
+      {
+        "teamKey": "demo:demo-port",
+        "name": "Port City",
+        "rank": 4,
+        "played": 3,
+        "wins": 0,
+        "draws": 0,
+        "losses": 3,
+        "goalsFor": 2,
+        "goalsAgainst": 7,
+        "points": 0
+      }
+    ]
+  },
+  "expired": {
+    "state": "stale",
+    "revision": null,
+    "observedAt": null,
+    "rows": []
+  }
+}

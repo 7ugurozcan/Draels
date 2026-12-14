@@ -17,3 +17,11 @@ Offline tests: `node --test tests/football-standings.test.js`.
 Next: build a labeled synthetic table for the existing match-detail preview
 and prove that an absent or stale table never renders demo ranks as live data.
 No provider integration, publication rights or production change is implied.
+
+## Match preview
+Use `/?sportsStandings=1` and open Arsenal–Chelsea → Match details.
+Add `&standingsState=expired` to see old positions withheld.
+Regenerate the static fixture with `node scripts/replay-football-standings.js > sports-standings-demo.json`.
+Both cases are synthetic, with no real source or fixture clock. HTML and
+styles are unchanged. Next: consolidate synthetic match details behind
+navigation in the existing preview without replacing the default design.

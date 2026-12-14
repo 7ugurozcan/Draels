@@ -142,3 +142,28 @@ test('form demo rejects misattributed history',async()=>{
   assert.match(ui.node('#match-meta').textContent,/Demo form unavailable/);
   assert.equal(ui.node('#match-score').textContent,'–');
 });
+
+test('standings demo shows the two exact teams and hides expired positions',async()=>{
+  const data=require('../sports-standings-demo.json');
+  assert.deepEqual(data,require('../scripts/replay-football-standings.js').demoFootballStandings());
+  for(const [query,expected] of [['',/2026\/27.*Arsenal #2 \(5 pts, 3 played\).*Chelsea #3 \(4 pts, 3 played\)/],
+    ['&standingsState=expired',/^Standings out of date. Positions and points hidden.$/]]){
+    const ui=boot('?sportsStandings=1'+query,async()=>({ok:true,json:async()=>data}),'./sports-standings-demo.json');
+    ui.click(0);await flushed();
+    assert.match(ui.node('#match-meta').textContent,/Pre-match demo · Standings/);
+    assert.match(ui.node('#match-dialog p.muted').textContent,expected);
+    assert.equal(ui.node('#match-score').textContent,'–');
+    assert.equal(ui.timers.size,0);
+    ui.node('#match-dialog').close();ui.click(1);
+    assert.equal(ui.node('#match-dialog p.muted').textContent,'Illustrative score and status, not a live feed.');
+    assert.equal(ui.fetches(),1);
+  }
+});
+
+test('standings demo rejects cross-season payloads',async()=>{
+  const data=require('../sports-standings-demo.json');
+  const ui=boot('?sportsStandings=1',async()=>({ok:true,json:async()=>({...data,scope:{...data.scope,seasonId:'2025-26'}})}),'./sports-standings-demo.json');
+  ui.click(0);await flushed();
+  assert.match(ui.node('#match-meta').textContent,/standings unavailable/);
+  assert.doesNotMatch(ui.node('#match-dialog p.muted').textContent,/#\d/);
+});
