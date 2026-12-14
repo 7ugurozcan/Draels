@@ -12,19 +12,19 @@ test('browser replay fixture matches the generated contract', () => assert.deepE
 function boot(search, load = async () => ({ ok:true, json: async () => bundle }), expectedUrl='./sports-replay-demo.json') {
   const element = () => {
     const on = new Map();
-    return { on, dataset:{}, textContent:'', value:'', open:false,
-      addEventListener: (event, fn) => on.set(event, fn), setAttribute(){}, append(){}, replaceChildren(){},
+    return { on, attrs:{}, children:[], style:{}, classList:{toggle(){}}, dataset:{}, textContent:'', value:'', open:false,
+      addEventListener: (event, fn) => on.set(event, fn), setAttribute(k,v){this.attrs[k]=v;}, append(n){this.children.push(n);}, replaceChildren(){this.children=[];}, before(n){this.beforeNode=n;}, remove(){this.removed=true;},
       showModal(){ this.open=true; }, close(){ this.open=false; on.get('close')?.(); } };
   };
   const nodes = new Map(), clicks=[], timers=new Map(); let timerId=0, fetches=0;
   const node = css => { if(!nodes.has(css)) nodes.set(css,element()); return nodes.get(css); };
   const document = {
-    querySelector:node, querySelectorAll:()=>[], createElementNS:element,
+    querySelector:node, querySelectorAll:()=>[], createElementNS:element, createElement:element,
     addEventListener: (event, handler)=>{ if(event==='click')clicks.push(handler); }
   };
   const env = vm.createContext({
     document, window:{}, location:{search}, URLSearchParams, localStorage:{getItem:()=>null},
-    fetch: url=> { assert.equal(url,expectedUrl); fetches++; return load(); },
+    fetch: url=> { if(Array.isArray(expectedUrl))assert.ok(expectedUrl.includes(url));else assert.equal(url,expectedUrl); fetches++; return load(url); },
     setTimeout: fn=> { timers.set(++timerId,fn); return timerId; }, clearTimeout: id=>timers.delete(id)
   });
   for(const name of ['demo-data.js','app.js'])vm.runInContext(readFileSync(new URL('../'+name,'file://'+__filename),'utf8'),env);
@@ -166,4 +166,33 @@ test('standings demo rejects cross-season payloads',async()=>{
   ui.click(0);await flushed();
   assert.match(ui.node('#match-meta').textContent,/standings unavailable/);
   assert.doesNotMatch(ui.node('#match-dialog p.muted').textContent,/#\d/);
+});
+
+test('unified match preview switches sections, cancels pending replies and leaves other matches alone',async()=>{
+  let release;
+  const ui=boot('?sportsMatch=1',async url=>url.includes('timeline')?new Promise(r=>{release=r;}):({ok:true,json:async()=>bundle}),
+    ['./sports-replay-demo.json','./sports-timeline-demo.json']);
+  const note=ui.node('#match-dialog p.muted');
+  ui.click(0);
+  const controls=note.beforeNode;
+  assert.equal(controls.children.length,7);
+  assert.equal(ui.fetches(),0);
+  const select=i=>controls.children[i].on.get('click')();
+  select(1);await flushed();
+  assert.match(ui.node('#match-meta').textContent,/Example home odds/);
+  assert.equal(ui.timers.size,1);
+  select(3);
+  assert.equal(ui.timers.size,0);
+  select(2);await flushed();
+  assert.match(note.textContent,/Arsenal: Confirmed.*Chelsea: Projected.*player lists not shown/);
+  release({ok:true,json:async()=>timeline});await flushed();
+  assert.match(note.textContent,/player lists not shown/);
+  assert.equal(controls.children[2].attrs['aria-pressed'],'true');
+  assert.equal(controls.children[3].attrs['aria-pressed'],'false');
+  ui.node('#match-dialog').close();
+  assert.equal(controls.removed,true);
+  assert.equal(ui.timers.size,0);
+  ui.click(1);await flushed();
+  assert.match(ui.node('#match-meta').textContent,/Basketball/);
+  assert.equal(ui.fetches(),3);
 });

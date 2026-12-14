@@ -137,13 +137,65 @@ function previewStandingsText(bundle,match,expired){
   });
   return 'Demo League · 2026/27 · '+(table.state==='partial'?'Partial table · ':'')+summary.join(' · ');
 }
-async function startMatchReplay(match){
-  const stats=programmeQuery.get('sportsStats')==='1';
+const matchPreviewSections=[
+  ['overview','Özet'],['odds','Oranlar'],['lineup','Kadro'],['timeline','Olaylar'],
+  ['stats','İstatistik'],['form','Form ve H2H'],['standings','Puan Durumu']
+];
+let matchPreviewNav=null;
+function removeMatchPreviewNav(){
+  if(!matchPreviewNav)return;
+  matchPreviewNav.controls.remove();
+  for(const [node,display] of matchPreviewNav.momentum)node.style.display=display;
+  matchPreviewNav=null;
+}
+function openMatchPreviewNav(match){
+  if(programmeQuery.get('sportsMatch')!=='1'||key(match)!==replayMatchKey)return false;
+  const controls=document.createElement('div');
+  controls.className='tools';
+  controls.setAttribute('role','group');
+  controls.setAttribute('aria-label','Maç detayları demo bölümleri');
+  controls.lang='tr';
+  const chart=document.querySelector('#detail-chart');
+  const momentum=[chart.previousElementSibling,chart,chart.nextElementSibling]
+    .filter(Boolean).map(node=>[node,node.style.display]);
+  for(const [node] of momentum)node.style.display='none';
+  const buttons=new Map();
+  const nav={controls,momentum};
+  const select=section=>{
+    if(!matchDialog.open||matchPreviewNav!==nav)return;
+    stopMatchReplay();
+    for(const [id,button] of buttons){
+      button.setAttribute('aria-pressed',String(id===section));
+      button.classList.toggle('active',id===section);
+    }
+    if(section==='overview'){
+      document.querySelector('#match-meta').textContent='Football · Match detail demo';
+      document.querySelector('#match-score').textContent='–';
+      timelineNote.textContent='Her bölüm ayrı bir örnek senaryo çalıştırır. Canlı veri bağlantısı yok.';
+    }else{
+      timelineNote.textContent='Örnek senaryo yükleniyor…';
+      void startMatchReplay(match,section);
+    }
+  };
+  for(const [id,label] of matchPreviewSections){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.addEventListener('click',()=>select(id));
+    buttons.set(id,button);controls.append(button);
+  }
+  timelineNote.before(controls);
+  matchPreviewNav=nav;
+  select('overview');
+  return true;
+}
+async function startMatchReplay(match,section=null){
+  const stats=section?section==='stats':programmeQuery.get('sportsStats')==='1';
   const statsPeriod=programmeQuery.get('statsPeriod')==='firstHalf'?'firstHalf':'match';
-  const timeline=!stats&&programmeQuery.get('sportsTimeline')==='1';
-  const standings=!stats&&!timeline&&programmeQuery.get('sportsStandings')==='1';
-  const form=!stats&&!timeline&&!standings&&programmeQuery.get('sportsForm')==='1';
-  if(key(match)!==replayMatchKey||(!stats&&!timeline&&!form&&!standings&&programmeQuery.get('sportsReplay')!=='1'))return;
+  const timeline=section?section==='timeline':!stats&&programmeQuery.get('sportsTimeline')==='1';
+  const standings=section?section==='standings':!stats&&!timeline&&programmeQuery.get('sportsStandings')==='1';
+  const form=section?section==='form':!stats&&!timeline&&!standings&&programmeQuery.get('sportsForm')==='1';
+  if(key(match)!==replayMatchKey||(!section&&!stats&&!timeline&&!form&&!standings&&programmeQuery.get('sportsReplay')!=='1'))return;
   const run={timer:null};replayRun=run;
   const meta=document.querySelector('#match-meta');
   const score=document.querySelector('#match-score');
@@ -198,6 +250,13 @@ async function startMatchReplay(match){
         if(cursor<replay.frames.length)run.timer=setTimeout(render,2200);
         return;
       }
+      if(section==='lineup'){
+        meta.textContent='Football · Demo lineup publication · '+replayPhases.get(frame.phase);
+        timelineNote.textContent=match[1]+': '+replayLineups.get(frame.lineup.home)+' · '+match[2]+': '+replayLineups.get(frame.lineup.away)+' · Example publication status only; player lists not shown.';
+        if(cursor<replay.frames.length)run.timer=setTimeout(render,2200);
+        return;
+      }
+      if(section==='odds')timelineNote.textContent='Illustrative odds replay. No live odds feed.';
       const odds=frame.oddsState==='fresh'?'Example home odds '+frame.homeWin.toFixed(2):replayOdds.get(frame.oddsState);
       score.textContent=frame.score[0]===null?'–':frame.score.join(' : ');
       meta.textContent=['Football','Demo replay',replayPhases.get(frame.phase),odds,
@@ -206,11 +265,14 @@ async function startMatchReplay(match){
     };
     render();
   }catch{
-    if(replayRun===run&&matchDialog.open)meta.textContent='Football · Demo replay unavailable';
+    if(replayRun===run&&matchDialog.open){
+      meta.textContent='Football · Demo replay unavailable';
+      if(section)timelineNote.textContent='Örnek veri yüklenemedi.';
+    }
   }
 }
-matchDialog.addEventListener('close',()=>{if(!matchDialog.open)stopMatchReplay();});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-match]');if(!b)return;const m=matches[Number(b.dataset.match)];if(!m)return;stopMatchReplay();timelineNote.textContent=timelineDefaultText;document.querySelector('#match-title').textContent=m[1]+' vs '+m[2];document.querySelector('#match-meta').textContent=[m[0],m[4],m[7]?.detail,'Demo'].filter(Boolean).join(' · ');document.querySelector('#match-score').textContent=m[3];const chart=document.querySelector('#detail-chart');chart.replaceChildren();chart.setAttribute('aria-label',m[7]?'Momentum not available':'Illustrative match momentum');for(let i=0;!m[7]&&i<2;i++){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',momentum(m,i));path.setAttribute('stroke',m[5+i]);path.setAttribute('stroke-width','3');path.setAttribute('fill','none');chart.append(path);}matchDialog.showModal();void startMatchReplay(m);});
+matchDialog.addEventListener('close',()=>{if(!matchDialog.open){stopMatchReplay();removeMatchPreviewNav();}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-match]');if(!b)return;const m=matches[Number(b.dataset.match)];if(!m)return;stopMatchReplay();removeMatchPreviewNav();timelineNote.textContent=timelineDefaultText;document.querySelector('#match-title').textContent=m[1]+' vs '+m[2];document.querySelector('#match-meta').textContent=[m[0],m[4],m[7]?.detail,'Demo'].filter(Boolean).join(' · ');document.querySelector('#match-score').textContent=m[3];const chart=document.querySelector('#detail-chart');chart.replaceChildren();chart.setAttribute('aria-label',m[7]?'Momentum not available':'Illustrative match momentum');for(let i=0;!m[7]&&i<2;i++){const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',momentum(m,i));path.setAttribute('stroke',m[5+i]);path.setAttribute('stroke-width','3');path.setAttribute('fill','none');chart.append(path);}matchDialog.showModal();if(!openMatchPreviewNav(m))void startMatchReplay(m);});
 document.querySelector('#match-close').addEventListener('click',()=>matchDialog.close());
 
 async function startProgrammePreview(){
