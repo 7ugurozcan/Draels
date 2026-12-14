@@ -13,7 +13,7 @@ function boot(search, load = async () => ({ ok:true, json: async () => bundle })
   const element = () => {
     const on = new Map();
     return { on, attrs:{}, children:[], style:{}, classList:{toggle(){}}, dataset:{}, textContent:'', value:'', open:false,
-      addEventListener: (event, fn) => on.set(event, fn), setAttribute(k,v){this.attrs[k]=v;}, append(n){this.children.push(n);}, replaceChildren(){this.children=[];}, before(n){this.beforeNode=n;}, remove(){this.removed=true;},
+      addEventListener: (event, fn) => on.set(event, fn), setAttribute(k,v){this.attrs[k]=v;}, append(...n){this.children.push(...n);}, replaceChildren(){this.children=[];}, before(n){this.beforeNode=n;}, after(n){this.afterNode=n;}, remove(){this.removed=true;},
       showModal(){ this.open=true; }, close(){ this.open=false; on.get('close')?.(); } };
   };
   const nodes = new Map(), clicks=[], timers=new Map(); let timerId=0, fetches=0;
@@ -170,8 +170,8 @@ test('standings demo rejects cross-season payloads',async()=>{
 
 test('unified match preview switches sections, cancels pending replies and leaves other matches alone',async()=>{
   let release;
-  const ui=boot('?sportsMatch=1',async url=>url.includes('timeline')?new Promise(r=>{release=r;}):({ok:true,json:async()=>bundle}),
-    ['./sports-replay-demo.json','./sports-timeline-demo.json']);
+  const ui=boot('?sportsMatch=1',async url=>url.includes('timeline')?new Promise(r=>{release=r;}):({ok:true,json:async()=>url.includes('lineup')?require('../sports-lineup-demo.json'):bundle}),
+    ['./sports-replay-demo.json','./sports-timeline-demo.json','./sports-lineup-demo.json']);
   const note=ui.node('#match-dialog p.muted');
   ui.click(0);
   const controls=note.beforeNode;
@@ -184,9 +184,9 @@ test('unified match preview switches sections, cancels pending replies and leave
   select(3);
   assert.equal(ui.timers.size,0);
   select(2);await flushed();
-  assert.match(note.textContent,/Arsenal: Confirmed.*Chelsea: Projected.*player lists not shown/);
+  assert.match(note.afterNode.children[3].textContent,/Chelsea · Tahmini · 4-4-2/);
   release({ok:true,json:async()=>timeline});await flushed();
-  assert.match(note.textContent,/player lists not shown/);
+  assert.match(note.textContent,/Oyuncu adları örnektir/);
   assert.equal(controls.children[2].attrs['aria-pressed'],'true');
   assert.equal(controls.children[3].attrs['aria-pressed'],'false');
   ui.node('#match-dialog').close();
@@ -195,4 +195,27 @@ test('unified match preview switches sections, cancels pending replies and leave
   ui.click(1);await flushed();
   assert.match(ui.node('#match-meta').textContent,/Basketball/);
   assert.equal(ui.fetches(),3);
+});
+
+test('lineup demo renders both squads but drops projected and withdrawn players promptly',async()=>{
+  const lineup=require('../sports-lineup-demo.json');
+  assert.deepEqual(lineup,require('../scripts/replay-football-lineup.js').runLineupDemo());
+  assert.deepEqual(lineup.frames.map(f=>[f.home.state,f.away.state]),[
+    ['confirmed','projected'],['confirmed','pending'],['confirmed','confirmed'],['confirmed','withdrawn']]);
+  const ui=boot('?sportsMatch=1',async()=>({ok:true,json:async()=>lineup}),'./sports-lineup-demo.json');
+  ui.click(0);
+  const note=ui.node('#match-dialog p.muted');
+  note.beforeNode.children[2].on.get('click')();
+  await flushed();
+  const roster=()=>note.afterNode.children;
+  assert.equal(roster()[1].children[1].children.length,11);
+  assert.equal(roster()[2].children[1].children.length,4);
+  assert.match(roster()[3].textContent,/Chelsea · Tahmini/);
+  ui.tick();assert.equal(roster().length,4);assert.match(roster()[3].textContent,/Henüz açıklanmadı/);
+  ui.tick();assert.equal(roster().length,6);assert.match(roster()[3].textContent,/Kesinleşti/);
+  ui.tick();assert.equal(roster().length,4);assert.match(roster()[3].textContent,/Geri çekildi/);
+  const block=note.afterNode;
+  note.beforeNode.children[0].on.get('click')();
+  assert.equal(block.removed,true);
+  assert.equal(ui.timers.size,0);
 });

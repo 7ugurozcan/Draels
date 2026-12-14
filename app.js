@@ -40,7 +40,9 @@ const timelineDecisions=new Map([
 const timelineDefaultText='Illustrative score and status, not a live feed.';
 const timelineNote=document.querySelector('#match-dialog p.muted');
 let replayRun=null;
+let lineupContent=null;
 function stopMatchReplay(){
+  if(lineupContent){lineupContent.remove();lineupContent=null;}
   if(replayRun){clearTimeout(replayRun.timer);replayRun=null;}
 }
 function validReplayFrame(frame){
@@ -189,6 +191,49 @@ function openMatchPreviewNav(match){
   select('overview');
   return true;
 }
+const lineupLabels=new Map([['confirmed','Kesinleşti'],['projected','Tahmini'],
+  ['pending','Henüz açıklanmadı'],['withdrawn','Geri çekildi']]);
+function validLineupSide(side){
+  if(!lineupLabels.has(side?.state))return false;
+  if(!['confirmed','projected'].includes(side.state))return side.roster===null;
+  const r=side.roster;
+  if(r?.status!==side.state||typeof r.formation!=='string'||!/^[1-9](?:-[1-9]){1,4}$/.test(r.formation)||
+    !Array.isArray(r.starters)||r.starters.length!==11||!Array.isArray(r.bench)||r.bench.length>25)return false;
+  const all=[...r.starters,...r.bench];
+  return new Set(all.map(p=>p?.id)).size===all.length&&all.every(p=>
+    typeof p?.id==='string'&&typeof p.name==='string'&&!!p.name.trim()&&p.name.length<=120&&
+    Number.isInteger(p.shirtNumber)&&p.shirtNumber>=1&&p.shirtNumber<=99&&['GK','DF','MF','FW'].includes(p.position));
+}
+function renderLineupFrame(frame,match){
+  if(lineupContent)lineupContent.remove();
+  const block=document.createElement('div');
+  block.lang='tr';
+  block.setAttribute('aria-label','Örnek oyuncu listeleri');
+  const positions={GK:'Kaleci',DF:'Defans',MF:'Orta saha',FW:'Forvet'};
+  for(const [side,name] of [[frame.home,match[1]],[frame.away,match[2]]]){
+    const heading=document.createElement('h3');
+    heading.textContent=name+' · '+lineupLabels.get(side.state)+(side.roster?' · '+side.roster.formation:'');
+    block.append(heading);
+    if(!side.roster)continue;
+    for(const [label,players] of [['İlk 11',side.roster.starters],['Yedekler',side.roster.bench]]){
+      const details=document.createElement('details');
+      details.dataset.lineupGroup=name+'|'+label;
+      details.open=lineupContent?.querySelectorAll?Array.from(lineupContent.querySelectorAll('details')).some(old=>old.dataset.lineupGroup===details.dataset.lineupGroup&&old.open):false;
+      const title=document.createElement('summary');
+      title.textContent=label+' ('+players.length+')';
+      const list=document.createElement('ul');
+      for(const player of players){
+        const li=document.createElement('li');
+        li.textContent=player.shirtNumber+' · '+player.name+' · '+positions[player.position];
+        list.append(li);
+      }
+      details.append(title,list);
+      block.append(details);
+    }
+  }
+  timelineNote.after(block);
+  lineupContent=block;
+}
 async function startMatchReplay(match,section=null){
   const stats=section?section==='stats':programmeQuery.get('sportsStats')==='1';
   const statsPeriod=programmeQuery.get('statsPeriod')==='firstHalf'?'firstHalf':'match';
@@ -221,13 +266,13 @@ async function startMatchReplay(match,section=null){
     return;
   }
   try{
-    const response=await fetch(stats?'./sports-statistics-demo.json':timeline?'./sports-timeline-demo.json':'./sports-replay-demo.json');
+    const response=await fetch(section==='lineup'?'./sports-lineup-demo.json':stats?'./sports-statistics-demo.json':timeline?'./sports-timeline-demo.json':'./sports-replay-demo.json');
     if(!response.ok)throw new Error('Missing demo replay');
     const replay=await response.json();
     if(replayRun!==run||!matchDialog.open)return;
     if(replay?.mode!=='synthetic_offline'||replay.matchKey!==replayMatchKey||
        !Array.isArray(replay.frames)||replay.frames.length<1||replay.frames.length>20||
-       !replay.frames.every(stats?statsFrameValid:timeline?timelineFrameValid:validReplayFrame))throw new Error('Invalid demo replay');
+       !replay.frames.every(section==='lineup'?f=>['scheduled','live'].includes(f?.phase)&&validLineupSide(f.home)&&validLineupSide(f.away)&&(f.phase==='scheduled'||[f.home,f.away].every(side=>side.state!=='projected')):stats?statsFrameValid:timeline?timelineFrameValid:validReplayFrame))throw new Error('Invalid demo replay');
     let cursor=0;
     const render=()=>{
       if(replayRun!==run||!matchDialog.open)return;
@@ -252,8 +297,9 @@ async function startMatchReplay(match,section=null){
       }
       if(section==='lineup'){
         meta.textContent='Football · Demo lineup publication · '+replayPhases.get(frame.phase);
-        timelineNote.textContent=match[1]+': '+replayLineups.get(frame.lineup.home)+' · '+match[2]+': '+replayLineups.get(frame.lineup.away)+' · Example publication status only; player lists not shown.';
-        if(cursor<replay.frames.length)run.timer=setTimeout(render,2200);
+        timelineNote.textContent='Oyuncu adları örnektir. Kadro durumları bu senaryoda değişir.';
+        renderLineupFrame(frame,match);
+        if(cursor<replay.frames.length)run.timer=setTimeout(render,6000);
         return;
       }
       if(section==='odds')timelineNote.textContent='Illustrative odds replay. No live odds feed.';

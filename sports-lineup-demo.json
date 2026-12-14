@@ -1,0 +1,644 @@
+{
+  "mode": "synthetic_offline",
+  "matchKey": "Football|Arsenal|Chelsea",
+  "frames": [
+    {
+      "phase": "scheduled",
+      "home": {
+        "state": "confirmed",
+        "roster": {
+          "status": "confirmed",
+          "startsAt": 60000,
+          "publishedAt": 57500,
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "id": "Arsenal-1",
+              "name": "Demo Arsenal 1",
+              "shirtNumber": 1,
+              "position": "GK"
+            },
+            {
+              "id": "Arsenal-2",
+              "name": "Demo Arsenal 2",
+              "shirtNumber": 2,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-3",
+              "name": "Demo Arsenal 3",
+              "shirtNumber": 3,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-4",
+              "name": "Demo Arsenal 4",
+              "shirtNumber": 4,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-5",
+              "name": "Demo Arsenal 5",
+              "shirtNumber": 5,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-6",
+              "name": "Demo Arsenal 6",
+              "shirtNumber": 6,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-7",
+              "name": "Demo Arsenal 7",
+              "shirtNumber": 7,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-8",
+              "name": "Demo Arsenal 8",
+              "shirtNumber": 8,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-9",
+              "name": "Demo Arsenal 9",
+              "shirtNumber": 9,
+              "position": "FW"
+            },
+            {
+              "id": "Arsenal-10",
+              "name": "Demo Arsenal 10",
+              "shirtNumber": 10,
+              "position": "FW"
+            },
+            {
+              "id": "Arsenal-11",
+              "name": "Demo Arsenal 11",
+              "shirtNumber": 11,
+              "position": "FW"
+            }
+          ],
+          "bench": [
+            {
+              "id": "Arsenal-12",
+              "name": "Demo Arsenal 12",
+              "shirtNumber": 12,
+              "position": "GK"
+            },
+            {
+              "id": "Arsenal-13",
+              "name": "Demo Arsenal 13",
+              "shirtNumber": 13,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-14",
+              "name": "Demo Arsenal 14",
+              "shirtNumber": 14,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-15",
+              "name": "Demo Arsenal 15",
+              "shirtNumber": 15,
+              "position": "FW"
+            }
+          ]
+        }
+      },
+      "away": {
+        "state": "projected",
+        "roster": {
+          "status": "projected",
+          "startsAt": 60000,
+          "publishedAt": 58000,
+          "formation": "4-4-2",
+          "starters": [
+            {
+              "id": "Chelsea-1",
+              "name": "Demo Chelsea 1",
+              "shirtNumber": 1,
+              "position": "GK"
+            },
+            {
+              "id": "Chelsea-2",
+              "name": "Demo Chelsea 2",
+              "shirtNumber": 2,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-3",
+              "name": "Demo Chelsea 3",
+              "shirtNumber": 3,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-4",
+              "name": "Demo Chelsea 4",
+              "shirtNumber": 4,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-5",
+              "name": "Demo Chelsea 5",
+              "shirtNumber": 5,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-6",
+              "name": "Demo Chelsea 6",
+              "shirtNumber": 6,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-7",
+              "name": "Demo Chelsea 7",
+              "shirtNumber": 7,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-8",
+              "name": "Demo Chelsea 8",
+              "shirtNumber": 8,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-9",
+              "name": "Demo Chelsea 9",
+              "shirtNumber": 9,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-10",
+              "name": "Demo Chelsea 10",
+              "shirtNumber": 10,
+              "position": "FW"
+            },
+            {
+              "id": "Chelsea-11",
+              "name": "Demo Chelsea 11",
+              "shirtNumber": 11,
+              "position": "FW"
+            }
+          ],
+          "bench": [
+            {
+              "id": "Chelsea-12",
+              "name": "Demo Chelsea 12",
+              "shirtNumber": 12,
+              "position": "GK"
+            },
+            {
+              "id": "Chelsea-13",
+              "name": "Demo Chelsea 13",
+              "shirtNumber": 13,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-14",
+              "name": "Demo Chelsea 14",
+              "shirtNumber": 14,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-15",
+              "name": "Demo Chelsea 15",
+              "shirtNumber": 15,
+              "position": "FW"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "live",
+      "home": {
+        "state": "confirmed",
+        "roster": {
+          "status": "confirmed",
+          "startsAt": 60000,
+          "publishedAt": 57500,
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "id": "Arsenal-1",
+              "name": "Demo Arsenal 1",
+              "shirtNumber": 1,
+              "position": "GK"
+            },
+            {
+              "id": "Arsenal-2",
+              "name": "Demo Arsenal 2",
+              "shirtNumber": 2,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-3",
+              "name": "Demo Arsenal 3",
+              "shirtNumber": 3,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-4",
+              "name": "Demo Arsenal 4",
+              "shirtNumber": 4,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-5",
+              "name": "Demo Arsenal 5",
+              "shirtNumber": 5,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-6",
+              "name": "Demo Arsenal 6",
+              "shirtNumber": 6,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-7",
+              "name": "Demo Arsenal 7",
+              "shirtNumber": 7,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-8",
+              "name": "Demo Arsenal 8",
+              "shirtNumber": 8,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-9",
+              "name": "Demo Arsenal 9",
+              "shirtNumber": 9,
+              "position": "FW"
+            },
+            {
+              "id": "Arsenal-10",
+              "name": "Demo Arsenal 10",
+              "shirtNumber": 10,
+              "position": "FW"
+            },
+            {
+              "id": "Arsenal-11",
+              "name": "Demo Arsenal 11",
+              "shirtNumber": 11,
+              "position": "FW"
+            }
+          ],
+          "bench": [
+            {
+              "id": "Arsenal-12",
+              "name": "Demo Arsenal 12",
+              "shirtNumber": 12,
+              "position": "GK"
+            },
+            {
+              "id": "Arsenal-13",
+              "name": "Demo Arsenal 13",
+              "shirtNumber": 13,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-14",
+              "name": "Demo Arsenal 14",
+              "shirtNumber": 14,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-15",
+              "name": "Demo Arsenal 15",
+              "shirtNumber": 15,
+              "position": "FW"
+            }
+          ]
+        }
+      },
+      "away": {
+        "state": "pending",
+        "roster": null
+      }
+    },
+    {
+      "phase": "live",
+      "home": {
+        "state": "confirmed",
+        "roster": {
+          "status": "confirmed",
+          "startsAt": 60000,
+          "publishedAt": 57500,
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "id": "Arsenal-1",
+              "name": "Demo Arsenal 1",
+              "shirtNumber": 1,
+              "position": "GK"
+            },
+            {
+              "id": "Arsenal-2",
+              "name": "Demo Arsenal 2",
+              "shirtNumber": 2,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-3",
+              "name": "Demo Arsenal 3",
+              "shirtNumber": 3,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-4",
+              "name": "Demo Arsenal 4",
+              "shirtNumber": 4,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-5",
+              "name": "Demo Arsenal 5",
+              "shirtNumber": 5,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-6",
+              "name": "Demo Arsenal 6",
+              "shirtNumber": 6,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-7",
+              "name": "Demo Arsenal 7",
+              "shirtNumber": 7,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-8",
+              "name": "Demo Arsenal 8",
+              "shirtNumber": 8,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-9",
+              "name": "Demo Arsenal 9",
+              "shirtNumber": 9,
+              "position": "FW"
+            },
+            {
+              "id": "Arsenal-10",
+              "name": "Demo Arsenal 10",
+              "shirtNumber": 10,
+              "position": "FW"
+            },
+            {
+              "id": "Arsenal-11",
+              "name": "Demo Arsenal 11",
+              "shirtNumber": 11,
+              "position": "FW"
+            }
+          ],
+          "bench": [
+            {
+              "id": "Arsenal-12",
+              "name": "Demo Arsenal 12",
+              "shirtNumber": 12,
+              "position": "GK"
+            },
+            {
+              "id": "Arsenal-13",
+              "name": "Demo Arsenal 13",
+              "shirtNumber": 13,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-14",
+              "name": "Demo Arsenal 14",
+              "shirtNumber": 14,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-15",
+              "name": "Demo Arsenal 15",
+              "shirtNumber": 15,
+              "position": "FW"
+            }
+          ]
+        }
+      },
+      "away": {
+        "state": "confirmed",
+        "roster": {
+          "status": "confirmed",
+          "startsAt": 60000,
+          "publishedAt": 60900,
+          "formation": "4-4-2",
+          "starters": [
+            {
+              "id": "Chelsea-1",
+              "name": "Demo Chelsea 1",
+              "shirtNumber": 1,
+              "position": "GK"
+            },
+            {
+              "id": "Chelsea-2",
+              "name": "Demo Chelsea 2",
+              "shirtNumber": 2,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-3",
+              "name": "Demo Chelsea 3",
+              "shirtNumber": 3,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-4",
+              "name": "Demo Chelsea 4",
+              "shirtNumber": 4,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-5",
+              "name": "Demo Chelsea 5",
+              "shirtNumber": 5,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-6",
+              "name": "Demo Chelsea 6",
+              "shirtNumber": 6,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-7",
+              "name": "Demo Chelsea 7",
+              "shirtNumber": 7,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-8",
+              "name": "Demo Chelsea 8",
+              "shirtNumber": 8,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-9",
+              "name": "Demo Chelsea 9",
+              "shirtNumber": 9,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-10",
+              "name": "Demo Chelsea 10",
+              "shirtNumber": 10,
+              "position": "FW"
+            },
+            {
+              "id": "Chelsea-11",
+              "name": "Demo Chelsea 11",
+              "shirtNumber": 11,
+              "position": "FW"
+            }
+          ],
+          "bench": [
+            {
+              "id": "Chelsea-12",
+              "name": "Demo Chelsea 12",
+              "shirtNumber": 12,
+              "position": "GK"
+            },
+            {
+              "id": "Chelsea-13",
+              "name": "Demo Chelsea 13",
+              "shirtNumber": 13,
+              "position": "DF"
+            },
+            {
+              "id": "Chelsea-14",
+              "name": "Demo Chelsea 14",
+              "shirtNumber": 14,
+              "position": "MF"
+            },
+            {
+              "id": "Chelsea-15",
+              "name": "Demo Chelsea 15",
+              "shirtNumber": 15,
+              "position": "FW"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "phase": "live",
+      "home": {
+        "state": "confirmed",
+        "roster": {
+          "status": "confirmed",
+          "startsAt": 60000,
+          "publishedAt": 57500,
+          "formation": "4-3-3",
+          "starters": [
+            {
+              "id": "Arsenal-1",
+              "name": "Demo Arsenal 1",
+              "shirtNumber": 1,
+              "position": "GK"
+            },
+            {
+              "id": "Arsenal-2",
+              "name": "Demo Arsenal 2",
+              "shirtNumber": 2,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-3",
+              "name": "Demo Arsenal 3",
+              "shirtNumber": 3,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-4",
+              "name": "Demo Arsenal 4",
+              "shirtNumber": 4,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-5",
+              "name": "Demo Arsenal 5",
+              "shirtNumber": 5,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-6",
+              "name": "Demo Arsenal 6",
+              "shirtNumber": 6,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-7",
+              "name": "Demo Arsenal 7",
+              "shirtNumber": 7,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-8",
+              "name": "Demo Arsenal 8",
+              "shirtNumber": 8,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-9",
+              "name": "Demo Arsenal 9",
+              "shirtNumber": 9,
+              "position": "FW"
+            },
+            {
+              "id": "Arsenal-10",
+              "name": "Demo Arsenal 10",
+              "shirtNumber": 10,
+              "position": "FW"
+            },
+            {
+              "id": "Arsenal-11",
+              "name": "Demo Arsenal 11",
+              "shirtNumber": 11,
+              "position": "FW"
+            }
+          ],
+          "bench": [
+            {
+              "id": "Arsenal-12",
+              "name": "Demo Arsenal 12",
+              "shirtNumber": 12,
+              "position": "GK"
+            },
+            {
+              "id": "Arsenal-13",
+              "name": "Demo Arsenal 13",
+              "shirtNumber": 13,
+              "position": "DF"
+            },
+            {
+              "id": "Arsenal-14",
+              "name": "Demo Arsenal 14",
+              "shirtNumber": 14,
+              "position": "MF"
+            },
+            {
+              "id": "Arsenal-15",
+              "name": "Demo Arsenal 15",
+              "shirtNumber": 15,
+              "position": "FW"
+            }
+          ]
+        }
+      },
+      "away": {
+        "state": "withdrawn",
+        "roster": null
+      }
+    }
+  ]
+}
