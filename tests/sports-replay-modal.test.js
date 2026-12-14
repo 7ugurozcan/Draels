@@ -119,3 +119,26 @@ test('stats replay keeps missing and zero distinct, and suppresses stale observa
   assert.match(half.node('#match-dialog p.muted').textContent,/Shots 2 : 0/);
   assert.doesNotMatch(half.node('#match-dialog p.muted').textContent,/On target/);
 });
+
+test('form demo shows each team separately and labels the H2H perspective and pending results',async()=>{
+  const data=require('../sports-form-demo.json');
+  assert.deepEqual(data,require('../scripts/replay-football-form.js').demoFootballForm());
+  const ui=boot('?sportsForm=1',async()=>({ok:true,json:async()=>data}),'./sports-form-demo.json');
+  ui.click(0);await flushed();
+  assert.equal(ui.node('#match-score').textContent,'–');
+  assert.match(ui.node('#match-meta').textContent,/Pre-match demo/);
+  const note=ui.node('#match-dialog p.muted');
+  assert.match(note.textContent,/Arsenal: 2W 1D 0L \(1 pending\).*Chelsea: 1W 1D 1L \(1 pending\).*H2H \(Arsenal perspective\): 1W 1D 0L \(1 pending\)/);
+  assert.equal(ui.timers.size,0);
+  ui.node('#match-dialog').close();ui.click(1);
+  assert.equal(note.textContent,'Illustrative score and status, not a live feed.');
+  assert.equal(ui.fetches(),1);
+});
+
+test('form demo rejects misattributed history',async()=>{
+  const data=require('../sports-form-demo.json');
+  const ui=boot('?sportsForm=1',async()=>({ok:true,json:async()=>({...data,form:{...data.form,home:data.form.away}})}),'./sports-form-demo.json');
+  ui.click(0);await flushed();
+  assert.match(ui.node('#match-meta').textContent,/Demo form unavailable/);
+  assert.equal(ui.node('#match-score').textContent,'–');
+});

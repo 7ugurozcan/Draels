@@ -1,0 +1,163 @@
+{
+  "mode": "synthetic_offline",
+  "matchKey": "Football|Arsenal|Chelsea",
+  "form": {
+    "key": "demo:today",
+    "cutoff": 1797260399000,
+    "limit": 5,
+    "sameCompetition": false,
+    "home": {
+      "team": {
+        "key": "demo:demo-home",
+        "name": "Arsenal"
+      },
+      "rows": [
+        {
+          "key": "demo:form-1",
+          "startsAt": 1797001200000,
+          "venue": "home",
+          "opponent": {
+            "key": "demo:demo-river",
+            "name": "River Town"
+          },
+          "score": [
+            3,
+            0
+          ],
+          "outcome": "win",
+          "resultRevision": 1
+        },
+        {
+          "key": "demo:h2h-1",
+          "startsAt": 1795446000000,
+          "venue": "away",
+          "opponent": {
+            "key": "demo:demo-away",
+            "name": "Chelsea"
+          },
+          "score": [
+            1,
+            1
+          ],
+          "outcome": "draw",
+          "resultRevision": 1
+        },
+        {
+          "key": "demo:h2h-2",
+          "startsAt": 1793372400000,
+          "venue": "home",
+          "opponent": {
+            "key": "demo:demo-away",
+            "name": "Chelsea"
+          },
+          "score": [
+            1,
+            0
+          ],
+          "outcome": "win",
+          "resultRevision": 1
+        }
+      ],
+      "wins": 2,
+      "draws": 1,
+      "losses": 0,
+      "unconfirmed": 1
+    },
+    "away": {
+      "team": {
+        "key": "demo:demo-away",
+        "name": "Chelsea"
+      },
+      "rows": [
+        {
+          "key": "demo:form-2",
+          "startsAt": 1796914800000,
+          "venue": "away",
+          "opponent": {
+            "key": "demo:demo-port",
+            "name": "Port City"
+          },
+          "score": [
+            1,
+            0
+          ],
+          "outcome": "win",
+          "resultRevision": 1
+        },
+        {
+          "key": "demo:h2h-1",
+          "startsAt": 1795446000000,
+          "venue": "home",
+          "opponent": {
+            "key": "demo:demo-home",
+            "name": "Arsenal"
+          },
+          "score": [
+            1,
+            1
+          ],
+          "outcome": "draw",
+          "resultRevision": 1
+        },
+        {
+          "key": "demo:h2h-2",
+          "startsAt": 1793372400000,
+          "venue": "away",
+          "opponent": {
+            "key": "demo:demo-home",
+            "name": "Arsenal"
+          },
+          "score": [
+            0,
+            1
+          ],
+          "outcome": "loss",
+          "resultRevision": 1
+        }
+      ],
+      "wins": 1,
+      "draws": 1,
+      "losses": 1,
+      "unconfirmed": 1
+    },
+    "headToHead": {
+      "perspective": "current_home_team",
+      "rows": [
+        {
+          "key": "demo:h2h-1",
+          "startsAt": 1795446000000,
+          "venue": "away",
+          "opponent": {
+            "key": "demo:demo-away",
+            "name": "Chelsea"
+          },
+          "score": [
+            1,
+            1
+          ],
+          "outcome": "draw",
+          "resultRevision": 1
+        },
+        {
+          "key": "demo:h2h-2",
+          "startsAt": 1793372400000,
+          "venue": "home",
+          "opponent": {
+            "key": "demo:demo-away",
+            "name": "Chelsea"
+          },
+          "score": [
+            1,
+            0
+          ],
+          "outcome": "win",
+          "resultRevision": 1
+        }
+      ],
+      "wins": 1,
+      "draws": 1,
+      "losses": 0,
+      "unconfirmed": 1
+    }
+  }
+}

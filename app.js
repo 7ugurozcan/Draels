@@ -101,16 +101,50 @@ function headlineStats(rows){
     statHeadlines.get(row.key)[0]+' '+value(row.home,row.unit)+' : '+value(row.away,row.unit)).join(' · ')||'';
 }
 
+function previewFormText(bundle,match){
+  const form=bundle?.form;
+  if(bundle?.mode!=='synthetic_offline'||bundle.matchKey!==key(match)||
+     form?.home?.team?.name!==match[1]||form?.away?.team?.name!==match[2]||
+     form?.headToHead?.perspective!=='current_home_team')throw new Error('Invalid form fixture');
+  const summary=group=>{
+    if(![group.wins,group.draws,group.losses,group.unconfirmed].every(n=>Number.isSafeInteger(n)&&n>=0)||
+       !Array.isArray(group.rows)||group.rows.length>20||
+       group.rows.length!==group.wins+group.draws+group.losses)throw new Error('Invalid form rows');
+    const results=group.rows.length?group.wins+'W '+group.draws+'D '+group.losses+'L':'No confirmed results';
+    return results+(group.unconfirmed?' ('+group.unconfirmed+' pending)':'');
+  };
+  return [match[1]+': '+summary(form.home),match[2]+': '+summary(form.away),
+    'H2H ('+match[1]+' perspective): '+summary(form.headToHead)].join(' · ');
+}
 async function startMatchReplay(match){
   const stats=programmeQuery.get('sportsStats')==='1';
   const statsPeriod=programmeQuery.get('statsPeriod')==='firstHalf'?'firstHalf':'match';
   const timeline=!stats&&programmeQuery.get('sportsTimeline')==='1';
-  if(key(match)!==replayMatchKey||(!stats&&!timeline&&programmeQuery.get('sportsReplay')!=='1'))return;
+  const form=!stats&&!timeline&&programmeQuery.get('sportsForm')==='1';
+  if(key(match)!==replayMatchKey||(!stats&&!timeline&&!form&&programmeQuery.get('sportsReplay')!=='1'))return;
   const run={timer:null};replayRun=run;
   const meta=document.querySelector('#match-meta');
   const score=document.querySelector('#match-score');
   meta.textContent='Football · Demo replay · Loading';
   score.textContent='–';
+  if(form){
+    const chart=document.querySelector('#detail-chart');
+    chart.replaceChildren();
+    chart.setAttribute('aria-label','Momentum unavailable in pre-match form demo');
+    meta.textContent='Football · Demo form and H2H · Loading';
+    timelineNote.textContent='Synthetic pre-match example, not a live feed.';
+    try{
+      const response=await fetch('./sports-form-demo.json');
+      if(!response.ok)throw new Error('Missing form fixture');
+      const bundle=await response.json();
+      if(replayRun!==run||!matchDialog.open)return;
+      timelineNote.textContent=previewFormText(bundle,match);
+      meta.textContent='Football · Pre-match demo · Form and H2H';
+    }catch{
+      if(replayRun===run&&matchDialog.open)meta.textContent='Football · Demo form unavailable';
+    }
+    return;
+  }
   try{
     const response=await fetch(stats?'./sports-statistics-demo.json':timeline?'./sports-timeline-demo.json':'./sports-replay-demo.json');
     if(!response.ok)throw new Error('Missing demo replay');
