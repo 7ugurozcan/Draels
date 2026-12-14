@@ -29,3 +29,11 @@ the same synthetic fixture at different phases. Optional `&tab=lineup`
 (or any known section ID) selects another initial section. Invalid start
 values do not open anything. Opening from a card still starts at the
 default pre-match view; the direct entries do not change the homepage.
+
+### A separate scheduled fixture
+`&fixture=clasico&start=pre` opens Barcelona–Madrid, not another frame of
+Arsenal–Chelsea. It uses its own canonical key, kickoff in Istanbul time,
+two scheduled frames and separate player lists. No score, match events,
+in-play stats, standings or form from Arsenal–Chelsea are borrowed. Missing
+archive data is shown explicitly. Standard and legacy views remain intact.
+Regenerate with `node scripts/replay-football-prematch.js > sports-prematch-demo.json`.

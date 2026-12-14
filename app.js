@@ -1,10 +1,13 @@
 const momentumSeries=(m,i)=>m[7]?[]:window.DRAELS_DEMO.momentum[m.slice(0,3).join('|')][i];const momentum=(m,i)=>momentumSeries(m,i).map((y,j,a)=>(j?'L':'M')+(300*j/(a.length-1))+' '+y).join('');const momentumEnd=(m,i)=>momentumSeries(m,i).at(-1)??45;
 const programmeQuery=new URLSearchParams(location.search);
 const programmeMode=programmeQuery.has('programme');
+const splitMatchMode=!programmeMode&&programmeQuery.get('sportsMatch')==='1'&&programmeQuery.get('flow')==='unified';
+const scheduledDemoKey='Football|Barcelona|Madrid';
 let programmeSelection=null;
 const watchlistStorage=programmeMode?'draels-programme-watchlist':'draels-watchlist';
 const htmlText=value=>String(value).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
-const matches=programmeMode?[]:window.DRAELS_DEMO.matches;let saved=new Set();try{const stored=JSON.parse(localStorage.getItem(watchlistStorage)||'[]');if(Array.isArray(stored))saved=new Set(stored.filter(x=>typeof x==='string'))}catch{};const key=m=>m[7]?.key??m.slice(0,3).join('|');function renderSaved(){document.querySelector('#saved').innerHTML=matches.filter(m=>saved.has(key(m))).map(m=>`<div class="saved-row"><div><strong>${htmlText(m[1])} · ${htmlText(m[2])}</strong><small>${htmlText(m[0])} · Demo</small></div><button data-save="${matches.indexOf(m)}" aria-label="Remove ${htmlText(m[1])} versus ${htmlText(m[2])} from watchlist">Remove</button></div>`).join('')||'<p class="empty">Save a match to start your watchlist.</p>';}function renderMatches(list){document.querySelector('#cards').innerHTML=list.map(m=>`<article class="match"><small>${htmlText(m[0])} · Demo · ${htmlText(m[4])}</small><div class="teams"><div class="team"><span class="mark" style="color:${m[5]}">${htmlText(m[1].slice(0,2).toUpperCase())}</span>${htmlText(m[1])}</div><div class="score">${htmlText(m[3])}</div><div class="team"><span class="mark" style="color:${m[6]}">${htmlText(m[2].slice(0,2).toUpperCase())}</span>${htmlText(m[2])}</div></div><svg class="chart" viewBox="0 0 300 90" role="img" aria-label="${m[7]?'Momentum not available':'Illustrative momentum chart'}"><path d="M0 45H300 M0 75H300 M0 15H300" stroke="#333" fill="none"/><path d="${momentum(m,0)}" stroke="${m[5]}" stroke-width="3" fill="none"/><path d="${momentum(m,1)}" stroke="${m[6]}" stroke-width="3" fill="none"/><circle visibility="${m[7]?'hidden':'visible'}" cx="300" cy="${momentumEnd(m,0)}" r="4" fill="${m[5]}"/><circle visibility="${m[7]?'hidden':'visible'}" cx="300" cy="${momentumEnd(m,1)}" r="4" fill="${m[6]}"/></svg><p class="chart-label">${m[7]?'Momentum unavailable · demo snapshot':'Illustrative momentum · not live data'}</p><div class="match-bottom"><button class="match-open" data-match="${matches.indexOf(m)}">Match details</button><button class="save" data-save="${matches.indexOf(m)}" aria-pressed="${saved.has(key(m))}" aria-label="Save ${htmlText(m[1])} versus ${htmlText(m[2])}">${saved.has(key(m))?"★":"☆"}</button></div></article>`).join('')||'<p class="empty">No demo matches found.</p>';document.querySelector('#results').textContent=(programmeSelection?programmeSelection.label+' · ':'')+list.length+(list.length===1?' demo match':' demo matches');}renderMatches(matches);renderSaved();document.querySelector('#categories').innerHTML=window.DRAELS_DEMO.categories.map(x=>`<button class="category" aria-pressed="false" data-sport="${x[1]}"><b aria-hidden="true">${x[0]}</b>${x[1]}</button>`).join('');document.querySelector('#feed').innerHTML=window.DRAELS_DEMO.profiles.map(x=>`<article class="post"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#b84636"/><path d="M8 48V30Q8 14 22 15L17 5 30 13 40 8 37 24 44 30 32 36 30 48Z" fill="#171313"/><path d="M24 23l8-3-2 7z" fill="#fff"/><circle cx="29" cy="23" r="2" fill="#171313"/></svg></div><div><strong>${x[0]} · Demo profile</strong><p>${x[1]}</p></div></article>`).join('');document.querySelector('#wallet').onclick=()=>document.querySelector('#modal').showModal();document.querySelector('#close').onclick=()=>document.querySelector('#modal').close();
+const matches=programmeMode?[]:splitMatchMode?window.DRAELS_DEMO.matches.map(m=>m.slice(0,3).join('|')===scheduledDemoKey?
+  [...m.slice(0,3),'–','Scheduled demo',m[5],m[6],{key:scheduledDemoKey}]:m):window.DRAELS_DEMO.matches;let saved=new Set();try{const stored=JSON.parse(localStorage.getItem(watchlistStorage)||'[]');if(Array.isArray(stored))saved=new Set(stored.filter(x=>typeof x==='string'))}catch{};const key=m=>m[7]?.key??m.slice(0,3).join('|');function renderSaved(){document.querySelector('#saved').innerHTML=matches.filter(m=>saved.has(key(m))).map(m=>`<div class="saved-row"><div><strong>${htmlText(m[1])} · ${htmlText(m[2])}</strong><small>${htmlText(m[0])} · Demo</small></div><button data-save="${matches.indexOf(m)}" aria-label="Remove ${htmlText(m[1])} versus ${htmlText(m[2])} from watchlist">Remove</button></div>`).join('')||'<p class="empty">Save a match to start your watchlist.</p>';}function renderMatches(list){document.querySelector('#cards').innerHTML=list.map(m=>`<article class="match"><small>${htmlText(m[0])} · Demo · ${htmlText(m[4])}</small><div class="teams"><div class="team"><span class="mark" style="color:${m[5]}">${htmlText(m[1].slice(0,2).toUpperCase())}</span>${htmlText(m[1])}</div><div class="score">${htmlText(m[3])}</div><div class="team"><span class="mark" style="color:${m[6]}">${htmlText(m[2].slice(0,2).toUpperCase())}</span>${htmlText(m[2])}</div></div><svg class="chart" viewBox="0 0 300 90" role="img" aria-label="${m[7]?'Momentum not available':'Illustrative momentum chart'}"><path d="M0 45H300 M0 75H300 M0 15H300" stroke="#333" fill="none"/><path d="${momentum(m,0)}" stroke="${m[5]}" stroke-width="3" fill="none"/><path d="${momentum(m,1)}" stroke="${m[6]}" stroke-width="3" fill="none"/><circle visibility="${m[7]?'hidden':'visible'}" cx="300" cy="${momentumEnd(m,0)}" r="4" fill="${m[5]}"/><circle visibility="${m[7]?'hidden':'visible'}" cx="300" cy="${momentumEnd(m,1)}" r="4" fill="${m[6]}"/></svg><p class="chart-label">${m[7]?'Momentum unavailable · demo snapshot':'Illustrative momentum · not live data'}</p><div class="match-bottom"><button class="match-open" data-match="${matches.indexOf(m)}">Match details</button><button class="save" data-save="${matches.indexOf(m)}" aria-pressed="${saved.has(key(m))}" aria-label="Save ${htmlText(m[1])} versus ${htmlText(m[2])}">${saved.has(key(m))?"★":"☆"}</button></div></article>`).join('')||'<p class="empty">No demo matches found.</p>';document.querySelector('#results').textContent=(programmeSelection?programmeSelection.label+' · ':'')+list.length+(list.length===1?' demo match':' demo matches');}renderMatches(matches);renderSaved();document.querySelector('#categories').innerHTML=window.DRAELS_DEMO.categories.map(x=>`<button class="category" aria-pressed="false" data-sport="${x[1]}"><b aria-hidden="true">${x[0]}</b>${x[1]}</button>`).join('');document.querySelector('#feed').innerHTML=window.DRAELS_DEMO.profiles.map(x=>`<article class="post"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="#b84636"/><path d="M8 48V30Q8 14 22 15L17 5 30 13 40 8 37 24 44 30 32 36 30 48Z" fill="#171313"/><path d="M24 23l8-3-2 7z" fill="#fff"/><circle cx="29" cy="23" r="2" fill="#171313"/></svg></div><div><strong>${x[0]} · Demo profile</strong><p>${x[1]}</p></div></article>`).join('');document.querySelector('#wallet').onclick=()=>document.querySelector('#modal').showModal();document.querySelector('#close').onclick=()=>document.querySelector('#modal').close();
 for(const dialog of document.querySelectorAll('dialog')){let opener=null;dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus();opener=null;});const show=dialog.showModal.bind(dialog);dialog.showModal=()=>{opener=document.activeElement;show();};}document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelector(['.intro','#sports','#matches','#community','#watchlist'][i]).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})});
 const search=document.querySelector('#search');let sport='';function filter(){const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ı/g,'i');const terms=normalize(search.value).trim().split(/\s+/).filter(Boolean);renderMatches(matches.filter(m=>(!programmeSelection||programmeSelection.visible.has(key(m)))&&(!sport||m[0]===sport)&&terms.every(term=>normalize([...m.slice(0,3),m[7]?.league??''].join(' ')).includes(term))));}search.addEventListener('input',filter);document.querySelectorAll('.category').forEach(b=>b.addEventListener('click',()=>{sport=sport===b.dataset.sport?'':b.dataset.sport;document.querySelectorAll('.category').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.sport===sport)));filter();document.querySelector('#matches').scrollIntoView({block:'start'});}));document.querySelector('#reset').onclick=()=>{sport='';search.value='';document.querySelectorAll('.category').forEach(x=>x.setAttribute('aria-pressed','false'));filter();};
 document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===0)));document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(!b)return;const m=matches[Number(b.dataset.save)];if(!m)return;const k=key(m);if(saved.has(k))saved.delete(k);else saved.add(k);try{localStorage.setItem(watchlistStorage,JSON.stringify([...saved]))}catch{};const wasCard=b.classList.contains('save');filter();renderSaved();const replacement=document.querySelector('.save[data-save="'+matches.indexOf(m)+'"]');if(wasCard&&replacement)replacement.focus();else document.querySelector('#watchlist h2').setAttribute('tabindex','-1'),document.querySelector('#watchlist h2').focus();});
@@ -152,7 +155,7 @@ function removeMatchPreviewNav(){
   matchPreviewNav=null;
 }
 function openMatchPreviewNav(match,entry=null){
-  if(programmeQuery.get('sportsMatch')!=='1'||key(match)!==replayMatchKey)return false;
+  if(programmeQuery.get('sportsMatch')!=='1'||(key(match)!==replayMatchKey&&!(splitMatchMode&&key(match)===scheduledDemoKey)))return false;
   const controls=document.createElement('div');
   controls.className='tools';
   controls.setAttribute('role','group');
@@ -244,10 +247,15 @@ const sharedStageLabels=new Map([
   ['market_reopened','Örnek oranlar açıldı'],['feed_interrupted','Veri akışı kesildi'],
   ['feed_recovered','Veri akışı geri geldi'],['final','Maç bitti']
 ]);
-function validSharedFlow(bundle,match){
-  if(bundle?.mode!=='synthetic_offline'||bundle.matchKey!==key(match)||bundle.canonicalKey!=='demo:unified-football'||
-    !Array.isArray(bundle.frames)||bundle.frames.length!==sharedStageLabels.size)return false;
-  return bundle.frames.every((f,i)=>f?.id===[...sharedStageLabels.keys()][i]&&
+const scheduledStageLabels=new Map([['pre_match','Maç öncesi'],['lineup_announced','İlk 11 açıklandı']]);
+function validSharedFlow(bundle,match,scheduled){
+  const stageLabels=scheduled?scheduledStageLabels:sharedStageLabels;
+  const expected=scheduled?'demo:prematch-clasico':'demo:unified-football';
+  if(bundle?.mode!=='synthetic_offline'||bundle.matchKey!==key(match)||bundle.canonicalKey!==expected||
+    !Array.isArray(bundle.frames)||bundle.frames.length!==stageLabels.size)return false;
+  if(scheduled&&(!Number.isSafeInteger(bundle.startsAt)||bundle.startsAt<0||bundle.startsAt>8640000000000000))return false;
+  return bundle.frames.every((f,i)=>f?.id===[...stageLabels.keys()][i]&&
+    (!scheduled||(f.phase==='scheduled'&&f.minute===null&&f.at<bundle.startsAt))&&
     Number.isSafeInteger(f.at)&&(!i||f.at>bundle.frames[i-1].at)&&replayPhases.has(f.phase)&&
     (f.minute===null||Number.isSafeInteger(f.minute)&&f.minute>=0)&&
     Array.isArray(f.score)&&f.score.length===2&&
@@ -259,6 +267,9 @@ function validSharedFlow(bundle,match){
     f.stats&&(f.stats.match===null||Array.isArray(f.stats.match)));
 }
 function createSharedMatchFlow(match,nav,startStage='pre_match'){
+  const scheduled=key(match)===scheduledDemoKey;
+  const stageLabels=scheduled?scheduledStageLabels:sharedStageLabels;
+  let kickoffLabel=null;
   const controls=document.createElement('div');
   controls.className='tools';
   controls.lang='tr';
@@ -277,6 +288,7 @@ function createSharedMatchFlow(match,nav,startStage='pre_match'){
   const active=()=>matchDialog.open&&matchPreviewNav===nav;
   function loadHistory(kind){
     if(history.has(kind))return;
+    if(scheduled){history.set(kind,{text:'Bu maç için örnek geçmiş verisi eklenmedi.'});return;}
     const state={};history.set(kind,state);
     fetch(kind==='form'?'./sports-form-demo.json':'./sports-standings-demo.json').then(r=>{
       if(!r.ok)throw new Error('Missing archive');
@@ -300,7 +312,7 @@ function createSharedMatchFlow(match,nav,startStage='pre_match'){
       return;
     }
     score.textContent=f.score[0]===null?'–':f.score.join(' : ');
-    meta.textContent=['Futbol','Örnek maç',sharedStageLabels.get(f.id),
+    meta.textContent=['Futbol','Örnek maç',stageLabels.get(f.id),kickoffLabel,
       f.minute===null?null:f.minute+'′',f.id==='feed_interrupted'?'Son alınan skor':null].filter(Boolean).join(' · ');
     switch(section){
       case 'odds':
@@ -338,11 +350,12 @@ function createSharedMatchFlow(match,nav,startStage='pre_match'){
     render();
     if(loading)return;
     loading=true;
-    fetch('./sports-unified-demo.json').then(r=>{
+    fetch(scheduled?'./sports-prematch-demo.json':'./sports-unified-demo.json').then(r=>{
       if(!r.ok)throw new Error('Missing flow');
       return r.json();
     }).then(bundle=>{
-      if(!validSharedFlow(bundle,match))throw new Error('Invalid flow');
+      if(!validSharedFlow(bundle,match,scheduled))throw new Error('Invalid flow');
+      if(scheduled)kickoffLabel=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(bundle.startsAt)+' TSİ';
       frames=bundle.frames;
       index=Math.max(0,frames.findIndex(f=>f.id===startStage));
     }).catch(()=>{error=true;}).then(render);
@@ -472,7 +485,10 @@ function openLinkedMatch(){
   if(programmeMode||programmeQuery.get('sportsMatch')!=='1'||programmeQuery.get('flow')!=='unified')return;
   const start=programmeQuery.get('start');
   if(start!=='pre'&&start!=='live')return;
-  const index=matches.findIndex(m=>key(m)===replayMatchKey);
+  const fixture=programmeQuery.get('fixture');
+  if(fixture!==null&&fixture!=='clasico'&&fixture!=='london')return;
+  if(fixture==='clasico'&&start!=='pre')return;
+  const index=matches.findIndex(m=>key(m)===(fixture==='clasico'?scheduledDemoKey:replayMatchKey));
   if(index<0)return;
   const tab=programmeQuery.get('tab');
   const section=matchPreviewSections.some(([id])=>id===tab)?tab:start==='live'?'timeline':'overview';

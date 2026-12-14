@@ -270,3 +270,29 @@ test('direct links open the requested demo phase and approved section only',asyn
     assert.equal(ui.fetches(),0);
   }
 });
+
+test('the separate scheduled fixture never loads London match data or uses its score',async()=>{
+  const bundle=require('../sports-prematch-demo.json');
+  assert.deepEqual(bundle,require('../scripts/replay-football-prematch.js').runPrematchDemo());
+  const prefix='?sportsMatch=1&flow=unified&fixture=clasico';
+  const url='./sports-prematch-demo.json';
+  const ui=boot(prefix+'&start=pre&tab=lineup',async()=>({ok:true,json:async()=>bundle}),url);
+  await flushed();
+  const note=ui.node('#match-dialog p.muted');
+  assert.equal(ui.node('#match-title').textContent,'Barcelona vs Madrid');
+  assert.equal(ui.node('#match-score').textContent,'–');
+  assert.match(ui.node('#match-meta').textContent,/21:00 TSİ/);
+  assert.match(note.afterNode.children[0].textContent,/Barcelona · Tahmini/);
+  assert.match(note.afterNode.children[3].textContent,/Madrid · Henüz açıklanmadı/);
+  note.beforeNode.children[2].on.get('click')();
+  assert.match(note.afterNode.children[3].textContent,/Madrid · Kesinleşti/);
+  assert.equal(ui.node('#match-score').textContent,'–');
+  note.beforeNodes[0].children[5].on.get('click')();
+  assert.match(note.textContent,/örnek geçmiş verisi eklenmedi/);
+  assert.equal(ui.fetches(),1);
+  const wrong=boot(prefix+'&start=pre',async()=>({ok:true,json:async()=>require('../sports-unified-demo.json')}),url);
+  await flushed();
+  assert.match(wrong.node('#match-dialog p.muted').textContent,/yüklenemedi/);
+  assert.equal(wrong.node('#match-score').textContent,'–');
+  assert.equal(boot(prefix+'&start=live').node('#match-dialog').open,false);
+});
