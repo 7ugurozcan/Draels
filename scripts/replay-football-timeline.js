@@ -13,6 +13,10 @@ function demoFootballTimeline(){
   channel:'score',phase:'live',homeScore,awayScore:0},observedAt);
  const feed=(revision,observedAt,events)=>replay.ingest({...event,revision,observedAt,startsAt:started,
   channel:'events',coverage:'complete',events},observedAt);
+ const card={id:'card-1',kind:'yellow_card',side:'away',period:'second_half',minute:63,order:3,
+  player:{id:'away-6',name:'Demo midfielder'}};
+ const substitution={id:'sub-1',kind:'substitution',side:'home',period:'second_half',minute:63,order:4,
+  player:{id:'home-8',name:'Demo starter'},replacement:{id:'home-18',name:'Demo substitute'}};
  const frames=[];let previous=null;
  function capture(at){
   const {fixture,streams}=replay.snapshot(key,at);
@@ -25,7 +29,9 @@ function demoFootballTimeline(){
  score(2,3700000,1);feed(1,3700001,[goal,review]);capture(3700001);
  score(3,3700010,0);
  feed(2,3700011,[{...goal,decision:'overturned'},{...review,decision:'overturned'}]);capture(3700011);
- return {mode:'synthetic_offline',frames};
+ feed(3,3760000,[{...goal,decision:'overturned'},{...review,decision:'overturned'},card,substitution]);capture(3760000);
+ capture(3790000);
+ return {mode:'synthetic_offline',matchKey:'Football|Arsenal|Chelsea',frames};
 }
 
 if(require.main===module)console.log(JSON.stringify(demoFootballTimeline(),null,2));

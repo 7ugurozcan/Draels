@@ -5,10 +5,11 @@ const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 const { runFootballDemo } = require('../scripts/replay-football-match.js');
 const bundle = require('../sports-replay-demo.json');
+const timeline = require('../sports-timeline-demo.json');
 
 test('browser replay fixture matches the generated contract', () => assert.deepEqual(bundle, runFootballDemo()));
 
-function boot(search, load = async () => ({ ok:true, json: async () => bundle })) {
+function boot(search, load = async () => ({ ok:true, json: async () => bundle }), expectedUrl='./sports-replay-demo.json') {
   const element = () => {
     const on = new Map();
     return { on, dataset:{}, textContent:'', value:'', open:false,
@@ -23,7 +24,7 @@ function boot(search, load = async () => ({ ok:true, json: async () => bundle })
   };
   const env = vm.createContext({
     document, window:{}, location:{search}, URLSearchParams, localStorage:{getItem:()=>null},
-    fetch: url=> { assert.equal(url,'./sports-replay-demo.json'); fetches++; return load(); },
+    fetch: url=> { assert.equal(url,expectedUrl); fetches++; return load(); },
     setTimeout: fn=> { timers.set(++timerId,fn); return timerId; }, clearTimeout: id=>timers.delete(id)
   });
   for(const name of ['demo-data.js','app.js'])vm.runInContext(readFileSync(new URL('../'+name,'file://'+__filename),'utf8'),env);
@@ -73,4 +74,29 @@ test('bad or missing static data leaves a banner rather than a fake result',asyn
   await flushed();
   assert.match(bad.node('#match-meta').textContent,/unavailable/);
   assert.equal(bad.node('#match-score').textContent,'–');
+});
+
+test('football incident fixture matches its underlying timeline feed replay', () => {
+  const {demoFootballTimeline}=require('../scripts/replay-football-timeline.js');
+  assert.deepEqual(timeline,demoFootballTimeline());
+});
+test('same match modal displays VAR then hides stale events, and resets its original caption', async () => {
+  const ui=boot('?sportsTimeline=1',async()=>({ok:true,json:async()=>timeline}),'./sports-timeline-demo.json');
+  const caption=ui.node('#match-dialog p.muted');
+  ui.click(0);await flushed();
+  assert.equal(ui.node('#match-score').textContent,'0 : 0');
+  assert.match(caption.textContent,/not available yet/);
+  ui.tick();
+  assert.equal(ui.node('#match-score').textContent,'1 : 0');
+  assert.match(caption.textContent,/Goal under review.*VAR review in progress/);
+  ui.tick();
+  assert.equal(ui.node('#match-score').textContent,'0 : 0');
+  assert.match(caption.textContent,/Goal overturned/);
+  ui.tick();
+  assert.match(caption.textContent,/Yellow card.*Substitution/);
+  ui.tick();
+  assert.match(caption.textContent,/Event history hidden/);
+  assert.equal(ui.timers.size,0);
+  ui.node('#match-dialog').close();ui.click(1);
+  assert.equal(caption.textContent,'Illustrative score and status, not a live feed.');
 });

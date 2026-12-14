@@ -63,7 +63,9 @@ test('synthetic VAR trace changes the score via score revisions, not event arith
  const {demoFootballTimeline}=require('../scripts/replay-football-timeline.js');
  const demo=demoFootballTimeline();
  assert.equal(demo.mode,'synthetic_offline');
- assert.deepEqual(demo.frames.map(x=>x.score),[[0,0],[1,0],[0,0]]);
+ assert.deepEqual(demo.frames.map(x=>x.score),[[0,0],[1,0],[0,0],[0,0],[0,0]]);
  assert.equal(demo.frames[0].events,null);
  assert.deepEqual(demo.frames[2].delta.changed,['goal-1','var-1']);
+ assert.deepEqual(demo.frames[3].delta.added,['card-1','sub-1']);
+ assert.equal(demo.frames[4].events,null);
 });

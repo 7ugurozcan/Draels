@@ -1,0 +1,203 @@
+{
+  "mode": "synthetic_offline",
+  "matchKey": "Football|Arsenal|Chelsea",
+  "frames": [
+    {
+      "key": "demo:var-example",
+      "at": 60000,
+      "score": [
+        0,
+        0
+      ],
+      "state": "missing",
+      "events": null,
+      "delta": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    },
+    {
+      "key": "demo:var-example",
+      "at": 3700001,
+      "score": [
+        1,
+        0
+      ],
+      "state": "fresh",
+      "events": [
+        {
+          "id": "goal-1",
+          "kind": "goal",
+          "period": "second_half",
+          "minute": 62,
+          "addedMinute": 0,
+          "order": 1,
+          "side": "home",
+          "player": null,
+          "replacement": null,
+          "relatedEventId": null,
+          "decision": "under_review"
+        },
+        {
+          "id": "var-1",
+          "kind": "var_review",
+          "period": "second_half",
+          "minute": 62,
+          "addedMinute": 0,
+          "order": 2,
+          "side": "home",
+          "player": null,
+          "replacement": null,
+          "relatedEventId": "goal-1",
+          "decision": "reviewing"
+        }
+      ],
+      "delta": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    },
+    {
+      "key": "demo:var-example",
+      "at": 3700011,
+      "score": [
+        0,
+        0
+      ],
+      "state": "fresh",
+      "events": [
+        {
+          "id": "goal-1",
+          "kind": "goal",
+          "period": "second_half",
+          "minute": 62,
+          "addedMinute": 0,
+          "order": 1,
+          "side": "home",
+          "player": null,
+          "replacement": null,
+          "relatedEventId": null,
+          "decision": "overturned"
+        },
+        {
+          "id": "var-1",
+          "kind": "var_review",
+          "period": "second_half",
+          "minute": 62,
+          "addedMinute": 0,
+          "order": 2,
+          "side": "home",
+          "player": null,
+          "replacement": null,
+          "relatedEventId": "goal-1",
+          "decision": "overturned"
+        }
+      ],
+      "delta": {
+        "added": [],
+        "changed": [
+          "goal-1",
+          "var-1"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "key": "demo:var-example",
+      "at": 3760000,
+      "score": [
+        0,
+        0
+      ],
+      "state": "fresh",
+      "events": [
+        {
+          "id": "goal-1",
+          "kind": "goal",
+          "period": "second_half",
+          "minute": 62,
+          "addedMinute": 0,
+          "order": 1,
+          "side": "home",
+          "player": null,
+          "replacement": null,
+          "relatedEventId": null,
+          "decision": "overturned"
+        },
+        {
+          "id": "var-1",
+          "kind": "var_review",
+          "period": "second_half",
+          "minute": 62,
+          "addedMinute": 0,
+          "order": 2,
+          "side": "home",
+          "player": null,
+          "replacement": null,
+          "relatedEventId": "goal-1",
+          "decision": "overturned"
+        },
+        {
+          "id": "card-1",
+          "kind": "yellow_card",
+          "period": "second_half",
+          "minute": 63,
+          "addedMinute": 0,
+          "order": 3,
+          "side": "away",
+          "player": {
+            "id": "away-6",
+            "name": "Demo midfielder"
+          },
+          "replacement": null,
+          "relatedEventId": null,
+          "decision": null
+        },
+        {
+          "id": "sub-1",
+          "kind": "substitution",
+          "period": "second_half",
+          "minute": 63,
+          "addedMinute": 0,
+          "order": 4,
+          "side": "home",
+          "player": {
+            "id": "home-8",
+            "name": "Demo starter"
+          },
+          "replacement": {
+            "id": "home-18",
+            "name": "Demo substitute"
+          },
+          "relatedEventId": null,
+          "decision": null
+        }
+      ],
+      "delta": {
+        "added": [
+          "card-1",
+          "sub-1"
+        ],
+        "changed": [],
+        "removed": []
+      }
+    },
+    {
+      "key": "demo:var-example",
+      "at": 3790000,
+      "score": [
+        0,
+        0
+      ],
+      "state": "stale",
+      "events": null,
+      "delta": {
+        "added": [],
+        "changed": [],
+        "removed": []
+      }
+    }
+  ]
+}
