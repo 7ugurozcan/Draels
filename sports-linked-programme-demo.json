@@ -1,0 +1,308 @@
+{
+  "mode": "synthetic_offline",
+  "timezone": "Europe/Istanbul",
+  "snapshots": {
+    "before_kickoff": {
+      "programme": {
+        "mode": "synthetic_offline",
+        "timezone": "Europe/Istanbul",
+        "today": "2026-12-14",
+        "programme": [
+          {
+            "date": "2026-12-14",
+            "cards": [
+              {
+                "key": "demo:unified-football",
+                "startTime": 1797264000000,
+                "state": "scheduled",
+                "sport": "football",
+                "competition": {
+                  "key": "football:demo:demo-league",
+                  "name": "Demo League"
+                },
+                "home": {
+                  "key": "demo:arsenal",
+                  "name": "Arsenal"
+                },
+                "away": {
+                  "key": "demo:chelsea",
+                  "name": "Chelsea"
+                },
+                "score": null
+              },
+              {
+                "key": "demo:prematch-clasico",
+                "startTime": 1797271200000,
+                "state": "scheduled",
+                "sport": "football",
+                "competition": {
+                  "key": "football:demo:demo-iberian-league",
+                  "name": "Demo Iberian League"
+                },
+                "home": {
+                  "key": "demo:barcelona",
+                  "name": "Barcelona"
+                },
+                "away": {
+                  "key": "demo:madrid",
+                  "name": "Madrid"
+                },
+                "score": null
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "cards": []
+          }
+        ],
+        "live": [],
+        "results": [],
+        "notices": [],
+        "awaitingUpdate": [],
+        "withoutMetadata": [],
+        "facets": {
+          "sports": [
+            {
+              "key": "football",
+              "count": 2
+            }
+          ],
+          "competitions": [
+            {
+              "key": "football:demo:demo-league",
+              "sport": "football",
+              "name": "Demo League",
+              "count": 1
+            },
+            {
+              "key": "football:demo:demo-iberian-league",
+              "sport": "football",
+              "name": "Demo Iberian League",
+              "count": 1
+            }
+          ]
+        },
+        "snapshotAt": 1797263998500
+      },
+      "links": {
+        "demo:unified-football": {
+          "fixture": "london",
+          "frame": "pre_match"
+        },
+        "demo:prematch-clasico": {
+          "fixture": "clasico",
+          "frame": "pre_match"
+        }
+      }
+    },
+    "in_play": {
+      "programme": {
+        "mode": "synthetic_offline",
+        "timezone": "Europe/Istanbul",
+        "today": "2026-12-14",
+        "programme": [
+          {
+            "date": "2026-12-14",
+            "cards": [
+              {
+                "key": "demo:prematch-clasico",
+                "startTime": 1797271200000,
+                "state": "scheduled",
+                "sport": "football",
+                "competition": {
+                  "key": "football:demo:demo-iberian-league",
+                  "name": "Demo Iberian League"
+                },
+                "home": {
+                  "key": "demo:barcelona",
+                  "name": "Barcelona"
+                },
+                "away": {
+                  "key": "demo:madrid",
+                  "name": "Madrid"
+                },
+                "score": null
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "cards": []
+          }
+        ],
+        "live": [
+          {
+            "key": "demo:unified-football",
+            "startTime": 1797264000000,
+            "state": "live",
+            "sport": "football",
+            "competition": {
+              "key": "football:demo:demo-league",
+              "name": "Demo League"
+            },
+            "home": {
+              "key": "demo:arsenal",
+              "name": "Arsenal"
+            },
+            "away": {
+              "key": "demo:chelsea",
+              "name": "Chelsea"
+            },
+            "score": [
+              0,
+              0
+            ]
+          }
+        ],
+        "results": [],
+        "notices": [],
+        "awaitingUpdate": [],
+        "withoutMetadata": [],
+        "facets": {
+          "sports": [
+            {
+              "key": "football",
+              "count": 2
+            }
+          ],
+          "competitions": [
+            {
+              "key": "football:demo:demo-iberian-league",
+              "sport": "football",
+              "name": "Demo Iberian League",
+              "count": 1
+            },
+            {
+              "key": "football:demo:demo-league",
+              "sport": "football",
+              "name": "Demo League",
+              "count": 1
+            }
+          ]
+        },
+        "snapshotAt": 1797264600003
+      },
+      "links": {
+        "demo:unified-football": {
+          "fixture": "london",
+          "frame": "live"
+        },
+        "demo:prematch-clasico": {
+          "fixture": "clasico",
+          "frame": "pre_match"
+        }
+      }
+    },
+    "full_time": {
+      "programme": {
+        "mode": "synthetic_offline",
+        "timezone": "Europe/Istanbul",
+        "today": "2026-12-14",
+        "programme": [
+          {
+            "date": "2026-12-14",
+            "cards": [
+              {
+                "key": "demo:prematch-clasico",
+                "startTime": 1797271200000,
+                "state": "scheduled",
+                "sport": "football",
+                "competition": {
+                  "key": "football:demo:demo-iberian-league",
+                  "name": "Demo Iberian League"
+                },
+                "home": {
+                  "key": "demo:barcelona",
+                  "name": "Barcelona"
+                },
+                "away": {
+                  "key": "demo:madrid",
+                  "name": "Madrid"
+                },
+                "score": null
+              }
+            ]
+          },
+          {
+            "date": "2026-12-15",
+            "cards": []
+          }
+        ],
+        "live": [],
+        "results": [
+          {
+            "key": "demo:unified-football",
+            "startTime": 1797264000000,
+            "state": "finished",
+            "sport": "football",
+            "competition": {
+              "key": "football:demo:demo-league",
+              "name": "Demo League"
+            },
+            "home": {
+              "key": "demo:arsenal",
+              "name": "Arsenal"
+            },
+            "away": {
+              "key": "demo:chelsea",
+              "name": "Chelsea"
+            },
+            "score": [
+              1,
+              0
+            ],
+            "result": {
+              "state": "official",
+              "regulationScore": [
+                1,
+                0
+              ],
+              "outcome": "home",
+              "totalGoals": 1,
+              "overTwoAndHalf": false,
+              "bothTeamsScored": false,
+              "revision": 1
+            }
+          }
+        ],
+        "notices": [],
+        "awaitingUpdate": [],
+        "withoutMetadata": [],
+        "facets": {
+          "sports": [
+            {
+              "key": "football",
+              "count": 2
+            }
+          ],
+          "competitions": [
+            {
+              "key": "football:demo:demo-iberian-league",
+              "sport": "football",
+              "name": "Demo Iberian League",
+              "count": 1
+            },
+            {
+              "key": "football:demo:demo-league",
+              "sport": "football",
+              "name": "Demo League",
+              "count": 1
+            }
+          ]
+        },
+        "snapshotAt": 1797269400002
+      },
+      "links": {
+        "demo:unified-football": {
+          "fixture": "london",
+          "frame": "final"
+        },
+        "demo:prematch-clasico": {
+          "fixture": "clasico",
+          "frame": "pre_match"
+        }
+      }
+    }
+  }
+}
