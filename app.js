@@ -147,6 +147,7 @@ let matchPreviewNav=null;
 function removeMatchPreviewNav(){
   if(!matchPreviewNav)return;
   matchPreviewNav.controls.remove();
+  matchPreviewNav.flow?.controls.remove();
   for(const [node,display] of matchPreviewNav.momentum)node.style.display=display;
   matchPreviewNav=null;
 }
@@ -163,6 +164,7 @@ function openMatchPreviewNav(match){
   for(const [node] of momentum)node.style.display='none';
   const buttons=new Map();
   const nav={controls,momentum};
+  if(programmeQuery.get('flow')==='unified')nav.flow=createSharedMatchFlow(match,nav);
   const select=section=>{
     if(!matchDialog.open||matchPreviewNav!==nav)return;
     stopMatchReplay();
@@ -170,6 +172,7 @@ function openMatchPreviewNav(match){
       button.setAttribute('aria-pressed',String(id===section));
       button.classList.toggle('active',id===section);
     }
+    if(nav.flow){nav.flow.select(section);return;}
     if(section==='overview'){
       document.querySelector('#match-meta').textContent='Football · Match detail demo';
       document.querySelector('#match-score').textContent='–';
@@ -187,6 +190,7 @@ function openMatchPreviewNav(match){
     buttons.set(id,button);controls.append(button);
   }
   timelineNote.before(controls);
+  if(nav.flow)timelineNote.before(nav.flow.controls);
   matchPreviewNav=nav;
   select('overview');
   return true;
@@ -233,6 +237,116 @@ function renderLineupFrame(frame,match){
   }
   timelineNote.after(block);
   lineupContent=block;
+}
+const sharedStageLabels=new Map([
+  ['pre_match','Maç öncesi'],['kickoff','Başlama vuruşu'],['live','Canlı örnek'],
+  ['goal_under_review','Gol incelemede'],['var_overturn','VAR: Gol iptal'],
+  ['market_reopened','Örnek oranlar açıldı'],['feed_interrupted','Veri akışı kesildi'],
+  ['feed_recovered','Veri akışı geri geldi'],['final','Maç bitti']
+]);
+function validSharedFlow(bundle,match){
+  if(bundle?.mode!=='synthetic_offline'||bundle.matchKey!==key(match)||bundle.canonicalKey!=='demo:unified-football'||
+    !Array.isArray(bundle.frames)||bundle.frames.length!==sharedStageLabels.size)return false;
+  return bundle.frames.every((f,i)=>f?.id===[...sharedStageLabels.keys()][i]&&
+    Number.isSafeInteger(f.at)&&(!i||f.at>bundle.frames[i-1].at)&&replayPhases.has(f.phase)&&
+    (f.minute===null||Number.isSafeInteger(f.minute)&&f.minute>=0)&&
+    Array.isArray(f.score)&&f.score.length===2&&
+    f.score.every(n=>f.phase==='scheduled'?n===null:Number.isSafeInteger(n)&&n>=0)&&
+    ['fresh','stale'].includes(f.scoreState)&&
+    (f.odds?.state==='fresh'?Number.isFinite(f.odds.homeWin)&&f.odds.homeWin>1:f.odds?.homeWin===null)&&
+    validLineupSide(f.lineup?.home)&&validLineupSide(f.lineup?.away)&&
+    (f.timeline?.events===null||Array.isArray(f.timeline?.events)&&f.timeline.events.every(e=>e&&timelineKinds.has(e.kind)))&&
+    f.stats&&(f.stats.match===null||Array.isArray(f.stats.match)));
+}
+function createSharedMatchFlow(match,nav){
+  const controls=document.createElement('div');
+  controls.className='tools';
+  controls.lang='tr';
+  const status=document.createElement('span');
+  status.setAttribute('role','status');
+  const button=label=>{
+    const b=document.createElement('button');
+    b.type='button';b.textContent=label;b.disabled=true;
+    return b;
+  };
+  const back=button('Önceki aşama'),next=button('Sonraki aşama');
+  controls.append(back,status,next);
+  const meta=document.querySelector('#match-meta'),score=document.querySelector('#match-score');
+  let frames=null,index=0,section='overview',loading=false,error=false;
+  const history=new Map();
+  const active=()=>matchDialog.open&&matchPreviewNav===nav;
+  function loadHistory(kind){
+    if(history.has(kind))return;
+    const state={};history.set(kind,state);
+    fetch(kind==='form'?'./sports-form-demo.json':'./sports-standings-demo.json').then(r=>{
+      if(!r.ok)throw new Error('Missing archive');
+      return r.json();
+    }).then(bundle=>{
+      state.text=kind==='form'?previewFormText(bundle,match):previewStandingsText(bundle,match,programmeQuery.get('standingsState')==='expired');
+    }).catch(()=>{state.text='Örnek geçmiş verisi yüklenemedi.';}).then(()=>{
+      if(active()&&section===kind)render();
+    });
+  }
+  function render(){
+    if(!active())return;
+    const f=frames?.[index];
+    back.disabled=!f||index===0;
+    next.disabled=!f||index===frames.length-1;
+    status.textContent=f?(index+1)+' / '+frames.length:'';
+    if(!f){
+      score.textContent='–';
+      meta.textContent='Futbol · Örnek maç akışı';
+      timelineNote.textContent=error?'Örnek maç akışı yüklenemedi.':'Örnek maç akışı yükleniyor…';
+      return;
+    }
+    score.textContent=f.score[0]===null?'–':f.score.join(' : ');
+    meta.textContent=['Futbol','Örnek maç',sharedStageLabels.get(f.id),
+      f.minute===null?null:f.minute+'′',f.id==='feed_interrupted'?'Son alınan skor':null].filter(Boolean).join(' · ');
+    switch(section){
+      case 'odds':
+        timelineNote.textContent=f.odds.state==='fresh'?'Örnek ev sahibi oranı: '+f.odds.homeWin.toFixed(2):
+          f.odds.state==='suspended'?'Örnek oranlar askıda.':f.odds.state==='closed'?'Örnek oranlar kapandı.':'Güncel örnek oran yok.';
+        break;
+      case 'lineup':
+        timelineNote.textContent='Oyuncu adları örnektir.';
+        renderLineupFrame(f.lineup,match);
+        break;
+      case 'timeline':
+        timelineNote.textContent=f.timeline.events?.length?f.timeline.events.map(timelineLine).join(' · '):
+          f.timeline.state==='stale'?'Olay akışı eski; kayıtlar gizlendi.':'Gösterilecek örnek olay yok.';
+        break;
+      case 'stats':
+        timelineNote.textContent=f.stats.state==='stale'?'İstatistikler eski; değerler gizlendi.':
+          headlineStats(f.stats.match);
+        if(!timelineNote.textContent)timelineNote.textContent='Örnek istatistik henüz yok.';
+        break;
+      case 'form':case 'standings':
+        loadHistory(section);
+        timelineNote.textContent=history.get(section)?.text??'Örnek geçmiş verisi yükleniyor…';
+        break;
+      default:
+        timelineNote.textContent='Önceki / sonraki aşamayla örnek maçı ilerlet. Skor ve maç aşaması sekmeler arasında korunur.';
+    }
+  }
+  function move(step){
+    if(!active()||!frames)return;
+    index=Math.max(0,Math.min(frames.length-1,index+step));render();
+  }
+  back.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+  function select(kind){
+    section=kind;
+    render();
+    if(loading)return;
+    loading=true;
+    fetch('./sports-unified-demo.json').then(r=>{
+      if(!r.ok)throw new Error('Missing flow');
+      return r.json();
+    }).then(bundle=>{
+      if(!validSharedFlow(bundle,match))throw new Error('Invalid flow');
+      frames=bundle.frames;
+    }).catch(()=>{error=true;}).then(render);
+  }
+  return {controls,select};
 }
 async function startMatchReplay(match,section=null){
   const stats=section?section==='stats':programmeQuery.get('sportsStats')==='1';

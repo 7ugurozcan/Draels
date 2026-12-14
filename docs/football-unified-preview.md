@@ -13,6 +13,11 @@ At an outage, the last observed score stays present but marked stale; old
 prices and expired event/statistic rows are withheld. At kickoff, projected
 players and pre-match prices cannot pass as confirmed live data.
 
-This commit does not change the visible preview. Next: use one timer or
-manual phase selector per open dialog, render all relevant sections from the
-current frame, and keep legacy independent replay URLs unchanged.
+
+## Interactive preview
+
+`/?sportsMatch=1&flow=unified` → Arsenal–Chelsea → Match details.
+Use **Önceki aşama** and **Sonraki aşama** to choose a shared snapshot without
+waiting for a timer. Switching sections keeps the phase and score. History
+sections load their independent pre-match snapshots without restarting
+the fixture. The old URLs remain supported. No changes to default design.

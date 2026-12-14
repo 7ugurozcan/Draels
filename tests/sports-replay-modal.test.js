@@ -13,7 +13,7 @@ function boot(search, load = async () => ({ ok:true, json: async () => bundle })
   const element = () => {
     const on = new Map();
     return { on, attrs:{}, children:[], style:{}, classList:{toggle(){}}, dataset:{}, textContent:'', value:'', open:false,
-      addEventListener: (event, fn) => on.set(event, fn), setAttribute(k,v){this.attrs[k]=v;}, append(...n){this.children.push(...n);}, replaceChildren(){this.children=[];}, before(n){this.beforeNode=n;}, after(n){this.afterNode=n;}, remove(){this.removed=true;},
+      addEventListener: (event, fn) => on.set(event, fn), setAttribute(k,v){this.attrs[k]=v;}, append(...n){this.children.push(...n);}, replaceChildren(){this.children=[];}, before(n){this.beforeNode=n;(this.beforeNodes??=[]).push(n);}, after(n){this.afterNode=n;}, remove(){this.removed=true;},
       showModal(){ this.open=true; }, close(){ this.open=false; on.get('close')?.(); } };
   };
   const nodes = new Map(), clicks=[], timers=new Map(); let timerId=0, fetches=0;
@@ -218,4 +218,31 @@ test('lineup demo renders both squads but drops projected and withdrawn players 
   note.beforeNode.children[0].on.get('click')();
   assert.equal(block.removed,true);
   assert.equal(ui.timers.size,0);
+});
+
+test('shared match flow does not reset score on section changes and follows the VAR correction',async()=>{
+  const data=require('../sports-unified-demo.json');
+  const ui=boot('?sportsMatch=1&flow=unified',async()=>({ok:true,json:async()=>data}),'./sports-unified-demo.json');
+  ui.click(0);await flushed();
+  const note=ui.node('#match-dialog p.muted');
+  const controls=note.beforeNode;
+  const [back,status,next]=controls.children;
+  assert.equal(status.textContent,'1 / 9');
+  assert.equal(back.disabled,true);
+  for(let i=0;i<3;i++)next.on.get('click')();
+  assert.equal(status.textContent,'4 / 9');
+  assert.equal(ui.node('#match-score').textContent,'1 : 0');
+  const group=note.beforeNodes[0];
+  group.children[3].on.get('click')();
+  assert.equal(ui.node('#match-score').textContent,'1 : 0');
+  next.on.get('click')();
+  assert.equal(ui.node('#match-score').textContent,'0 : 0');
+  assert.match(note.textContent,/overturned/);
+  group.children[1].on.get('click')();
+  assert.equal(status.textContent,'5 / 9');
+  assert.equal(ui.node('#match-score').textContent,'0 : 0');
+  assert.match(note.textContent,/askıda/);
+  assert.equal(ui.fetches(),1);
+  ui.node('#match-dialog').close();
+  assert.equal(controls.removed,true);
 });
